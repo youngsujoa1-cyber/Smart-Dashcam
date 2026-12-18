@@ -10,6 +10,7 @@ lifecycle = "2.8.7"
 activity = "1.9.3"
 camerax = "1.4.1"
 playServicesAds = "23.5.0"
+junit = "4.13.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -32,6 +33,9 @@ play-services-ads = { group = "com.google.android.gms", name = "play-services-ad
 
 # CameraX exposes ListenableFuture in its public API (ProcessCameraProvider.getInstance)
 guava = { group = "com.google.guava", name = "guava", version = "33.3.1-android" }
+
+# JVM 단위 테스트 (순수 규칙: RotationRules / ClipRules)
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

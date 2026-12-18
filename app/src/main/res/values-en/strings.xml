@@ -84,6 +84,8 @@
     <string name="toast_saved">Saved: %1$s</string>
     <string name="toast_saved_locked">Locked video saved: %1$s</string>
     <string name="toast_save_failed">Could not save the video.</string>
+    <string name="toast_save_failed_kept">Could not save the video. The original was kept in app storage.</string>
+    <string name="toast_no_camera_permission">Camera permission is missing, recording cannot start.</string>
     <string name="toast_settings_saved">Settings saved.</string>
     <string name="toast_no_mic_permission">Microphone permission is missing, recording without sound.</string>
     <string name="dialog_delete_title">Delete this video?</string>

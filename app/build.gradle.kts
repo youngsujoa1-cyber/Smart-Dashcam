@@ -1,6 +1,19 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+}
+
+// 업로드 키스토어(Play App Signing) — 저장소 밖(projects/keystores)에 두고 keystore.properties 로만 읽는다.
+// 파일이 없으면 release 빌드는 서명 없이 만들어진다. 저장소에는 어떤 키도 들어가지 않는다.
+val keystorePropertiesFile: File? = listOf(
+    rootProject.file("../keystores/keystore.properties"),
+    rootProject.file("keystore.properties")
+).firstOrNull { it.exists() }
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile != null) keystorePropertiesFile.inputStream().use { load(it) }
 }
 
 android {
@@ -11,11 +24,28 @@ android {
         applicationId = "com.pickle.blackbox"
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "1.2.8"
+        versionCode = 13
+        versionName = "1.2.9"
 
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        if (keystorePropertiesFile != null) {
+            create("release") {
+                val storeFileName = keystoreProperties.getProperty("storeFile")
+                val candidates = listOf(
+                    File(storeFileName),
+                    rootProject.file(storeFileName),
+                    keystorePropertiesFile.parentFile.resolve(storeFileName)
+                )
+                storeFile = candidates.firstOrNull { it.exists() }
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
         }
     }
 
@@ -32,8 +62,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // TODO(PlayStore): add your own signingConfig here (upload key / keystore).
-            // signingConfig = signingConfigs.getByName("release")
+            // Play 스토어 업로드용 서명 — keystore.properties 가 있을 때만 붙는다.
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 
@@ -76,4 +106,6 @@ dependencies {
     implementation(libs.guava)
 
     implementation(libs.play.services.ads)
+
+    testImplementation(libs.junit)
 }

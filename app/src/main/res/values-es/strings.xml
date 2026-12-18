@@ -84,6 +84,8 @@
     <string name="toast_saved">Guardado: %1$s</string>
     <string name="toast_saved_locked">Vídeo bloqueado guardado: %1$s</string>
     <string name="toast_save_failed">No se pudo guardar el vídeo.</string>
+    <string name="toast_save_failed_kept">No se pudo guardar el vídeo. El original se conservó en el almacenamiento de la app.</string>
+    <string name="toast_no_camera_permission">Sin permiso de cámara no se puede grabar.</string>
     <string name="toast_settings_saved">Ajustes guardados.</string>
     <string name="toast_no_mic_permission">Sin permiso de micrófono: se graba sin sonido.</string>
     <string name="dialog_delete_title">¿Eliminar este vídeo?</string>

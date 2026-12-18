@@ -33,6 +33,7 @@ import com.pickle.blackbox.BlackboxApp
 import com.pickle.blackbox.R
 import com.pickle.blackbox.camera.CameraController
 import com.pickle.blackbox.camera.RecordingController
+import com.pickle.blackbox.camera.RotationRules
 import com.pickle.blackbox.location.SpeedTracker
 import com.pickle.blackbox.media.Clip
 import com.pickle.blackbox.media.ClipStorage
@@ -93,8 +94,11 @@ class RecordingService : Service(), LifecycleOwner {
     private var sessionStartElapsed = 0L
     private var switchingCamera = false
 
-    /** A rotation rebind is on its way: the running segment was finalized, the loop is paused. */
+    /** Rotation rebind is on its way: the running segment was finalized, the loop is paused. */
     private var rebindingForRotation = false
+
+    /** True while the accelerometer orientation listener is actually enabled. */
+    private var orientationTrackingEnabled = false
 
     /** Rotation reported by the screen the activity is on (stale when auto-rotate is off). */
     private var displayRotation: Int = Surface.ROTATION_0
@@ -167,7 +171,7 @@ class RecordingService : Service(), LifecycleOwner {
         createNotificationChannel()
         registerDisplayTracking()
         ensureCamera()
-        enableOrientationTracking()
+        updateOrientationTracking()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -184,6 +188,7 @@ class RecordingService : Service(), LifecycleOwner {
 
     override fun onUnbind(intent: Intent?): Boolean {
         uiListener = null
+        updateOrientationTracking()
         // Keep running only while something is being recorded.
         if (!isRecording) stopSelf()
         return super.onUnbind(intent)
@@ -214,10 +219,12 @@ class RecordingService : Service(), LifecycleOwner {
         listener.onLensChanged(isFrontCamera)
         cameraController.currentPreview()?.let { listener.onCameraReady(it, isFrontCamera) }
         if (isRecording) listener.onRecordingStarted()
+        updateOrientationTracking()
     }
 
     fun detachUi(listener: UiListener) {
         if (uiListener === listener) uiListener = null
+        updateOrientationTracking()
     }
 
     fun setPreviewTarget(provider: Preview.SurfaceProvider?) {
@@ -229,12 +236,22 @@ class RecordingService : Service(), LifecycleOwner {
     /** Records into the loop until [stopRecording] is called. Also makes the service foreground. */
     fun beginRecording() {
         ensureCamera()
+        if (!::cameraController.isInitialized || !hasPermission(Manifest.permission.CAMERA)) {
+            // Never wait forever in "preparing": without the camera permission no recording can
+            // start, so report it and leave the recording state right away.
+            Log.w(TAG, "Recording requested without camera permission")
+            wantRecording = false
+            uiListener?.onError(getString(R.string.toast_no_camera_permission))
+            finishSession()
+            return
+        }
         ensureForeground(getString(R.string.notification_preparing))
         acquireWakeLock()
         wantRecording = true
         switchingCamera = false
         rebindingForRotation = false
         cancelOrientationRestart()
+        updateOrientationTracking()
         // A phone that is already lying sideways must record landscape from second 0.
         refreshOrientationNow()
         if (cameraReady) startSegmentsIfNeeded()
@@ -359,7 +376,11 @@ class RecordingService : Service(), LifecycleOwner {
         } finally {
             orientationChangeIsExplicit = false
         }
+        updateOrientationTracking()
     }
+
+    /** Re-applies the 속도 표시 setting: GPS updates only run while the speed readout is on. */
+    fun refreshSpeedTracking() = applySpeedTracking()
 
     /**
      * Applies the rotation the phone is held in right now.
@@ -395,8 +416,15 @@ class RecordingService : Service(), LifecycleOwner {
     private val orientationRestart = Runnable {
         if (switchingCamera || rebindingForRotation) return@Runnable
         if (isRecording) {
-            // Tilting back within the debounce window leaves the running segment alone.
-            if (recordingController.currentSegmentRotation == targetRotation) return@Runnable
+            // Tilting back within the debounce window leaves the running segment alone. The
+            // segment rotation is the rotation the capture was really bound with, so a target
+            // that was never applied can no longer look like an applied one.
+            if (!RotationRules.isStale(
+                    recordingController.currentSegmentRotation,
+                    if (cameraController.isBound) cameraController.boundRotation else RotationRules.UNKNOWN,
+                    targetRotation
+                )
+            ) return@Runnable
             rebindingForRotation = true
             // Finalize the running segment first, then rebuild the session with the new rotation
             // and continue the loop (onPausedForSwitch -> rebindForRotation -> resume).
@@ -467,6 +495,20 @@ class RecordingService : Service(), LifecycleOwner {
     private fun disableOrientationTracking() {
         runCatching { orientationListener.disable() }
             .onFailure { Log.w(TAG, "Could not disable orientation tracking", it) }
+    }
+
+    /**
+     * Keeps the accelerometer listener running only while its reading can change something:
+     *  - not in 가로 고정 mode, where the orientation is pinned and no sensor reading is acted on,
+     *  - and only while there is something to orient: the preview screen is attached or a
+     *    recording is wanted/running. A service sitting in the background with neither does not
+     *    burn battery on sensor callbacks.
+     */
+    private fun updateOrientationTracking() {
+        val wanted = !settings.landscapeLocked && (uiListener != null || wantRecording || isRecording)
+        if (wanted == orientationTrackingEnabled) return
+        orientationTrackingEnabled = wanted
+        if (wanted) enableOrientationTracking() else disableOrientationTracking()
     }
 
     private val orientationListener: OrientationEventListener by lazy {
@@ -572,7 +614,14 @@ class RecordingService : Service(), LifecycleOwner {
             this,
             settings,
             clipStorage,
-            rotationProvider = { targetRotation }
+            rotationProvider = { targetRotation },
+            boundRotationProvider = {
+                if (::cameraController.isInitialized && cameraController.isBound) {
+                    cameraController.boundRotation
+                } else {
+                    RotationRules.UNKNOWN
+                }
+            }
         ).apply {
             listener = recordingListener
         }
@@ -605,10 +654,26 @@ class RecordingService : Service(), LifecycleOwner {
         // The bind runs as soon as the provider is ready and bakes this rotation into the
         // Recorder; give it what we know now instead of CameraX's ROTATION_0 default.
         cameraController.setTargetRotation(targetRotation)
-        speedTracker = SpeedTracker(this) { kmh -> speedKmh = kmh }
-        speedTracker.start()
+        applySpeedTracking()
 
         cameraController.start()
+    }
+
+    /**
+     * GPS speed updates only while the 속도 표시 setting is on: with the readout off there is no
+     * reason to keep the location provider awake (battery). Turning the setting off stops the
+     * tracker that may already be running.
+     */
+    private fun applySpeedTracking() {
+        if (settings.showSpeed) {
+            if (!::speedTracker.isInitialized) {
+                speedTracker = SpeedTracker(this) { kmh -> speedKmh = kmh }
+            }
+            speedTracker.start()
+        } else {
+            if (::speedTracker.isInitialized) speedTracker.stop()
+            speedKmh = -1f
+        }
     }
 
     private fun startSegmentsIfNeeded() {
@@ -647,6 +712,15 @@ class RecordingService : Service(), LifecycleOwner {
             }
         }
 
+        override fun onRotationRebindRequired() {
+            // The loop stopped between segments on a capture bound for an older rotation (the
+            // segment timer fired before the rotation debounce). Rebuild the session now and
+            // resume on the fresh capture; onReady comes back to resume().
+            if (rebindingForRotation || switchingCamera) return
+            rebindingForRotation = true
+            rebindForRotation()
+        }
+
         override fun onSegmentLocked() {
             uiListener?.onSegmentLocked()
             if (inForeground) updateNotification(getString(R.string.notification_text_locked))
@@ -668,6 +742,7 @@ class RecordingService : Service(), LifecycleOwner {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             inForeground = false
         }
+        updateOrientationTracking()
         if (uiListener == null) stopSelf()
     }
 
@@ -771,7 +846,7 @@ class RecordingService : Service(), LifecycleOwner {
         if (hasPermission(Manifest.permission.RECORD_AUDIO)) {
             types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
         }
-        if (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
+        if (settings.showSpeed && hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
             types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
         }
         return types

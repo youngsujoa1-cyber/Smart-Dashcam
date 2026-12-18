@@ -7,7 +7,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 | RoadEyeCam (`com.pickle.blackbox`) |
-| 버전 | 1.2.8 (versionCode 12) |
+| 버전 | 1.2.9 (versionCode 13) |
 | 플랫폼 | Android (Kotlin) |
 | minSdk / targetSdk / compileSdk | 26 / 35 / 35 |
 | AGP / Gradle / Kotlin | 8.7.3 / 8.9 / 2.0.21 |
@@ -156,6 +156,28 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
     GL 스레드를 순서대로 해제합니다(`TimestampWatermarkEffect.close()`).
   - 기기가 효과를 거부하면(=바인드 예외) **효과 없이 다시 바인드**해서 카메라는 항상 살아 있게 합니다.
 
+### 1.12 회전·저장 안정화 + 배터리·햅틱 (1.2.9)
+- **세로→가로 회전 뒤 계속 세로로 찍히던 버그**: `RecordingController.currentSegmentRotation` 이
+  이제 실제로 바인딩된 회전(`CameraController.boundRotation`)만 기록합니다. 4.5초 회전 디바운스가
+  끝나기 전에 구간 타이머가 먼저 만료되면 새 구간을 옛 `Recorder` 로 시작하지 않고, 바로 세션을
+  재바인딩(`onRotationRebindRequired` → `rebindForRotation()`)한 뒤 새 방향으로 녹화를 이어 갑니다.
+  판단 규칙은 `camera/RotationRules.kt` 로 분리해 단위 테스트합니다.
+- **저장 실패 시 원본 보존**: `ClipStorage.publishSegmentBlocking()` 이 게시에 **성공했을 때만** 임시
+  파일을 삭제합니다. 실패하면 임시 파일을 보존하고 `toast_save_failed_kept` 로 사용자에게 알립니다.
+- **루프 용량 계산**: 잠긴 클립(`LOCKED_`)은 예산에서 제외합니다(잠긴 영상이 많아도 새 일반 녹화가
+  곧바로 지워지지 않음). 조회·삭제는 우리 앱이 만든 `BB_*.mp4` / `LOCKED_BB_*.mp4` 만 대상으로
+  해서 `Movies/PickleBlackbox` 폴더의 다른 파일은 건드리지 않습니다(`media/ClipRules.kt`).
+- **녹화 시작 실패 복구**: `startSegment()` 예외 시 `onError` + `onRecordingStopped` 를 함께 호출해
+  UI 가 '녹화 중' 에 갇히지 않습니다. 카메라 권한 없이 시작 요청이 오면 대기하지 않고 바로 알리고 종료합니다.
+- **배터리**: 설정의 `속도 표시` 가 OFF 면 `SpeedTracker`(GPS) 를 아예 시작하지 않고, 끄면 이미 도던
+  추적도 멈춥니다. 추적 중에도 갱신 간격은 1.5초·5m 이동 기준으로 낮췄습니다. `OrientationEventListener`
+  는 `가로 고정` 모드이거나 화면·녹화가 모두 없을 때 꺼 둡니다. `DummyPreviewSurface` 는 Camera2 스트림
+  크기 제약 때문에 요청 해상도를 유지하며(PRIVATE 버퍼, 프레임 즉시 반환, 복사 없음),
+  `TimestampWatermark` 는 프레임당 할당이 없습니다.
+- **광고**: 녹화 종료 시 전면 광고를 제거했습니다(갤러리·설정 진입 전면 광고와 하단 배너는 유지).
+- **햅틱**: 녹화 시작/정지 버튼을 누를 때만 가벼운 햅틱(`performHapticFeedback`)이 울립니다.
+  자동 구간 전환·재바인딩에는 진동이 없습니다.
+
 ---
 
 ## 2. 빌드하고 실행하기
@@ -232,7 +254,7 @@ MobileAds.setRequestConfiguration(
    ```
    `*.jks` 는 `.gitignore` 로 커밋되지 않습니다. 분실하면 업데이트가 불가능합니다.
 2. **`app/build.gradle.kts` 의 release 서명 설정** (`TODO(PlayStore)` 부분) + `keystore.properties`(gitignore 대상)
-3. `versionCode` / `versionName` 증가 (현재 12 / 1.2.8)
+3. `versionCode` / `versionName` 증가 (현재 13 / 1.2.9)
 4. **AAB 빌드** → `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`
 5. **Play Console**
    - 앱 콘텐츠: 카메라·마이크·위치·알림 권한 사용 목적 설명
@@ -376,6 +398,9 @@ blackbox-app/
 | 영상에 날짜·시간이 안 보임 | 1.2.8(versionCode 12)인지 확인. `logcat` 에서 `TimestampWatermark` 태그의 `Output surface ready` / `EGL ready` / `Timestamp effect failed` 로그 확인. 효과가 바인드에 실패하면 앱이 효과 없이 다시 바인드하므로 녹화 자체는 정상입니다 |
 | 날짜·시간 글자가 눕거나 뒤집혀 보임 | 드물게 인코더 서피스 방향이 기대와 다를 때 생깁니다. `TimestampWatermarkProcessor.drawStamp()` 의 `STAMP_TEX_COORDS` / 사각형 좌표를 90° 회전한 값으로 바꾸면 됩니다 |
 | 앱 언어가 바뀌지 않음 | 설정 → 앱 언어에서 다시 선택(즉시 적용) |
+| 회전 후에도 계속 세로로 찍힘 | 1.2.9(versionCode 13)에서 구간 타이머가 회전 디바운스보다 먼저 와도 즉시 재바인딩하도록 수정 |
+| 저장 실패 후 영상이 사라짐 | 1.2.9 부터 게시 성공 시에만 임시 파일을 삭제하고 실패 시 앱 내부에 보존합니다 |
+| 배터리 소모가 큼 | 설정에서 `속도 표시` 를 끄면 GPS 추적이 멈춥니다. `가로 고정` 모드는 방향 센서를 켜 두지 않습니다 |
 
 ---
 

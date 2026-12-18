@@ -84,6 +84,8 @@
     <string name="toast_saved">已保存：%1$s</string>
     <string name="toast_saved_locked">已保存锁定录像：%1$s</string>
     <string name="toast_save_failed">录像保存失败。</string>
+    <string name="toast_save_failed_kept">录像保存失败。原始文件已保存在应用内。</string>
+    <string name="toast_no_camera_permission">没有相机权限，无法录像。</string>
     <string name="toast_settings_saved">设置已保存。</string>
     <string name="toast_no_mic_permission">没有麦克风权限，将静音录像。</string>
     <string name="dialog_delete_title">要删除这段录像吗？</string>

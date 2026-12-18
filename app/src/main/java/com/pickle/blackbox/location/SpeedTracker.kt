@@ -42,7 +42,12 @@ class SpeedTracker(
         override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
     }
 
+    /**
+     * Starts GPS speed updates. Requests are kept light for battery: at most about one update
+     * every 1.5 seconds and only after moving 5 m (the readout is an integer km/h in the HUD).
+     */
     fun start() {
+        if (started) return
         val manager = locationManager ?: return
         if (ContextCompat.checkSelfPermission(
                 context,
@@ -58,7 +63,13 @@ class SpeedTracker(
             else -> return
         }
         runCatching {
-            manager.requestLocationUpdates(provider, 1_000L, 0f, listener, Looper.getMainLooper())
+            manager.requestLocationUpdates(
+                provider,
+                UPDATE_INTERVAL_MS,
+                UPDATE_MIN_DISTANCE_M,
+                listener,
+                Looper.getMainLooper()
+            )
             started = true
         }.onFailure { Log.w(TAG, "requestLocationUpdates failed", it) }
     }
@@ -71,5 +82,11 @@ class SpeedTracker(
 
     companion object {
         private const val TAG = "SpeedTracker"
+
+        /** Minimum time between GPS updates — the HUD shows whole km/h, so 1 Hz was wasteful. */
+        private const val UPDATE_INTERVAL_MS = 1_500L
+
+        /** Minimum movement before a new update: standing still costs no GPS wakeups. */
+        private const val UPDATE_MIN_DISTANCE_M = 5f
     }
 }

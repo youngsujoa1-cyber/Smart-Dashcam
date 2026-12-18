@@ -15,6 +15,7 @@ import androidx.camera.video.Recording
 import androidx.camera.video.VideoCapture
 import androidx.camera.video.VideoRecordEvent
 import androidx.core.content.ContextCompat
+import com.pickle.blackbox.R
 import com.pickle.blackbox.media.Clip
 import com.pickle.blackbox.media.ClipStorage
 import com.pickle.blackbox.settings.AppSettings
@@ -35,7 +36,9 @@ class RecordingController(
     private val context: Context,
     private val settings: AppSettings,
     private val clipStorage: ClipStorage,
-    private val rotationProvider: () -> Int = { Surface.ROTATION_0 }
+    private val rotationProvider: () -> Int = { Surface.ROTATION_0 },
+    /** Rotation the attached [VideoCapture] was really built with (-1 while unknown). */
+    private val boundRotationProvider: () -> Int = { -1 }
 ) {
 
     interface Listener {
@@ -50,6 +53,14 @@ class RecordingController(
          * Fired for a lens switch and for a rotation rebind alike.
          */
         fun onPausedForSwitch()
+
+        /**
+         * The loop stopped between segments because the attached [VideoCapture] is still bound
+         * with an older rotation than the wanted one (the segment timer fired before the rotation
+         * debounce). The owner has to rebuild the camera session and then call
+         * [RecordingController.resume]. The loop stays active and paused meanwhile.
+         */
+        fun onRotationRebindRequired()
     }
 
     var listener: Listener? = null
@@ -71,9 +82,18 @@ class RecordingController(
     /** A finalized segment is still being copied into the gallery (the capture is free meanwhile). */
     private var publishing = false
 
-    /** Rotation the running segment was started with; null while nothing is running. */
+    /**
+     * Rotation the running segment is really recorded in — the rotation the [VideoCapture] was
+     * bound with — not the orientation the phone is requesting. Null while nothing is running.
+     */
     var currentSegmentRotation: Int? = null
         private set
+
+    /**
+     * Bound rotation a rebuild was already requested for. Stops a rebind that fails to change
+     * the bound rotation from asking for it again forever.
+     */
+    private var rebindRequestedFor: Int? = null
 
     val isRecording: Boolean
         get() = active
@@ -92,6 +112,8 @@ class RecordingController(
 
     fun attach(capture: VideoCapture<Recorder>) {
         videoCapture = capture
+        // A freshly bound session answers the rebuild request; a later rotation may ask again.
+        rebindRequestedFor = null
     }
 
     fun start() {
@@ -209,17 +231,38 @@ class RecordingController(
 
     @SuppressLint("MissingPermission") // hasAudioPermission() checks RECORD_AUDIO right above
     private fun startSegment(capture: VideoCapture<Recorder>) {
+        val wantedRotation = rotationProvider()
+        val boundRotation = boundRotationProvider()
+
+        // Only the rotation the capture is really bound with counts: a Recorder keeps the
+        // orientation it was built with, so a segment started on a stale capture records the old
+        // orientation even when targetRotation was already updated.
+        currentSegmentRotation = RotationRules.captureRotation(boundRotation, wantedRotation)
+
+        if (RotationRules.needsRebind(boundRotation, wantedRotation) && rebindRequestedFor != boundRotation) {
+            // The segment timer expired while the rotation debounce was still waiting: the phone
+            // was turned but the session has not been rebuilt yet. Do not start another segment on
+            // the stale Recorder (and do not claim the new rotation) — ask the owner to rebuild
+            // the session first; resume() starts the segment on the fresh capture afterwards.
+            Log.i(
+                TAG,
+                "Capture is bound for rotation " + boundRotation + " but " + wantedRotation +
+                    " is wanted: rebuilding the session before the next segment"
+            )
+            rebindRequestedFor = boundRotation
+            paused = true
+            listener?.onRotationRebindRequired()
+            return
+        }
+
         val file = clipStorage.newSegmentFile()
         currentFile = file
         currentSegmentLocked = false
         segmentIndex += 1
 
-        // Each segment follows the current device orientation. The rotation that matters is
-        // already baked into the [VideoCapture] when the session was bound; this only keeps a
-        // re-targeted session in step.
-        val rotation = rotationProvider()
-        currentSegmentRotation = rotation
-        runCatching { capture.targetRotation = rotation }
+        // Keeps a re-targeted preview/session in step; the Recorder itself only changes its
+        // encoder orientation when the session is rebuilt (CameraController.rebind).
+        runCatching { capture.targetRotation = wantedRotation }
 
         val outputOptions = FileOutputOptions.Builder(file).build()
         var pending: PendingRecording = capture.output.prepareRecording(context, outputOptions)
@@ -232,9 +275,13 @@ class RecordingController(
         } catch (t: Throwable) {
             Log.e(TAG, "Could not start recording", t)
             active = false
+            paused = false
             recording = null
             currentSegmentRotation = null
+            mainHandler.removeCallbacks(rotateRunnable)
             listener?.onError("녹화를 시작할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
+            // Release the UI/service from the recording state — nothing was started.
+            listener?.onRecordingStopped()
             return
         }
 
@@ -261,15 +308,20 @@ class RecordingController(
         val wasLocked = currentSegmentLocked
         currentSegmentLocked = false
 
+        var errorReported = false
         if (event.hasError() && event.error != VideoRecordEvent.Finalize.ERROR_NONE) {
             Log.w(TAG, "Segment finalized with error code " + event.error)
             if (event.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
                 listener?.onError("녹화 저장 중 오류가 발생했습니다. (code " + event.error + ")")
+                errorReported = true
             }
         }
 
         if (finishedFile == null || !finishedFile.exists() || finishedFile.length() <= 0L) {
             finishedFile?.delete()
+            if (!errorReported) {
+                listener?.onError(context.getString(R.string.toast_save_failed))
+            }
             listener?.onSegmentSaved(null)
             continueOrFinish()
             return
@@ -279,32 +331,34 @@ class RecordingController(
         publishing = true
         try {
             ioExecutor.execute {
-                runCatching {
-                    val clip = clipStorage.publishSegmentBlocking(finishedFile, wasLocked, recordedAt)
-                    clipStorage.enforceLimitBlocking(settings.storageLimitBytes)
-                    clip
-                }.onSuccess { clip ->
-                    mainHandler.post {
-                        publishing = false
-                        listener?.onSegmentSaved(clip)
-                        continueOrFinish()
+                var clip: Clip? = null
+                try {
+                    // publishSegmentBlocking deletes the temp file only when the clip really landed
+                    // in the gallery; on failure the original segment is kept for recovery.
+                    clip = clipStorage.publishSegmentBlocking(finishedFile, wasLocked, recordedAt)
+                    if (clip != null) {
+                        runCatching { clipStorage.enforceLimitBlocking(settings.storageLimitBytes) }
+                            .onFailure { Log.w(TAG, "Loop cleanup failed", it) }
                     }
-                }.onFailure { t ->
-                    // The copy into the gallery failed: drop the temp file and keep the loop alive.
+                } catch (t: Throwable) {
                     Log.w(TAG, "Publishing the segment failed", t)
-                    finishedFile.delete()
-                    mainHandler.post {
-                        publishing = false
-                        listener?.onSegmentSaved(null)
-                        continueOrFinish()
+                    clip = null
+                }
+                mainHandler.post {
+                    publishing = false
+                    if (clip == null) {
+                        // The temp file is preserved by ClipStorage: tell the user instead of
+                        // silently losing footage.
+                        listener?.onError(context.getString(R.string.toast_save_failed_kept))
                     }
+                    listener?.onSegmentSaved(clip)
+                    continueOrFinish()
                 }
             }
         } catch (t: Throwable) {
-            // Executor was shut down (activity destroyed) — just drop the temp file.
+            // Executor was shut down (service destroyed) — keep the temp file for recovery.
             Log.w(TAG, "Publisher unavailable", t)
             publishing = false
-            finishedFile.delete()
         }
     }
 

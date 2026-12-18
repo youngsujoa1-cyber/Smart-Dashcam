@@ -13,6 +13,8 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
@@ -46,7 +48,8 @@ import com.pickle.blackbox.util.Formatters
 
 /**
  * Dashcam main screen: live preview + HUD, record/stop, lens switch, manual lock,
- * gallery entry point and settings. Ads: bottom banner + interstitial on stop/settings.
+ * gallery entry point and settings. Ads: bottom banner + interstitial on gallery/settings entry
+ * (no ad when a recording stops — the user asked for that to be removed).
  *
  * The camera and the recording itself live in [RecordingService]; this screen only
  * drives it and shows its state, so leaving the app never interrupts a recording.
@@ -69,7 +72,6 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
     private var bound = false
     private var lastSpeedKmh = -1f
     private var isRecordingUi = false
-    private var showAdAfterStop = false
 
     /** This screen's bottom banner; paused while the banner is hidden. */
     private var bannerAdView: AdView? = null
@@ -140,7 +142,10 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
 
     private fun wireUi() {
         binding.btnRecord.setOnClickListener {
-            if (isRecordingUi) stopRecording(showAd = true) else startRecording()
+            // Light haptic tick only for this user-initiated start/stop tap — automatic segment
+            // rotation and rotation/lens rebinds never vibrate.
+            hapticTick(binding.btnRecord)
+            if (isRecordingUi) stopRecording() else startRecording()
         }
 
         binding.btnSwitchCamera.setOnClickListener {
@@ -289,7 +294,6 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
             toast(getString(R.string.toast_no_mic_permission))
         }
         binding.tvLockBadge.isVisible = false
-        showAdAfterStop = false
         connectToService()
         ContextCompat.startForegroundService(
             this,
@@ -297,8 +301,7 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
         )
     }
 
-    private fun stopRecording(showAd: Boolean) {
-        showAdAfterStop = showAd
+    private fun stopRecording() {
         val recordingService = service
         if (recordingService != null && recordingService.isRecording) {
             recordingService.stopRecording()
@@ -306,6 +309,19 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
             startService(
                 Intent(this, RecordingService::class.java).setAction(RecordingService.ACTION_STOP)
             )
+        }
+    }
+
+    /**
+     * Light haptic feedback for the record button tap. Uses the platform's own view haptic so
+     * the user's system haptics setting is respected (and no VIBRATE permission is needed).
+     */
+    @Suppress("DEPRECATION")
+    private fun hapticTick(view: View) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        } else {
+            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         }
     }
 
@@ -332,19 +348,13 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
         binding.tvTimer.text = getString(R.string.hud_timer_placeholder)
         binding.tvLockBadge.isVisible = false
         updateStorageInfo()
-
-        if (showAdAfterStop && !isFinishing && !isDestroyed) {
-            showAdAfterStop = false
-            adManager.showInterstitial(this) { }
-        }
     }
 
     override fun onSegmentSaved(clip: Clip?) {
-        if (clip == null) {
-            toast(getString(R.string.toast_save_failed))
-        } else if (clip.isLocked) {
+        if (clip != null && clip.isLocked) {
             // Normal segments are saved silently so the HUD does not get noisy;
-            // locked segments deserve an explicit confirmation.
+            // locked segments deserve an explicit confirmation. A failed save is already
+            // reported through onError (with the temp file note).
             toast(getString(R.string.toast_saved_locked, clip.displayName.removePrefix(ClipStorage.LOCKED_PREFIX)))
         }
         updateStorageInfo()
@@ -519,6 +529,8 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
                     dialogBinding.rgOrientation.checkedRadioButtonId == R.id.rbOrientationLandscape
                 // A 녹화 방향 change takes effect right away, like a real rotation of the phone.
                 service?.refreshOrientation()
+                // 속도 표시 OFF must stop the GPS tracker that was already running.
+                service?.refreshSpeedTracking()
 
                 binding.tvSegment.text = getString(R.string.hud_segment_format, minutes)
                 updateStorageInfo()

@@ -84,6 +84,8 @@
     <string name="toast_saved">保存しました: %1$s</string>
     <string name="toast_saved_locked">ロック映像を保存しました: %1$s</string>
     <string name="toast_save_failed">映像の保存に失敗しました。</string>
+    <string name="toast_save_failed_kept">映像の保存に失敗しました。元ファイルはアプリ内に保管しました。</string>
+    <string name="toast_no_camera_permission">カメラの権限がないため録画できません。</string>
     <string name="toast_settings_saved">設定を保存しました。</string>
     <string name="toast_no_mic_permission">マイクの権限がないため、音声なしで録画します。</string>
     <string name="dialog_delete_title">この映像を削除しますか？</string>

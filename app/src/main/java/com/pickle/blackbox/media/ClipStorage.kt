@@ -61,22 +61,29 @@ class ClipStorage(private val context: Context) {
 
     /**
      * Moves a finished segment into the public Movies/PickleBlackbox folder.
-     * Returns the published clip, or null when nothing usable was produced.
+     * Returns the published clip, or null when nothing usable was produced or the publish failed.
+     *
+     * The temp file is deleted only after the clip really landed in the gallery: when publishing
+     * fails the original segment is kept so the footage is not lost.
      */
     fun publishSegmentBlocking(tempFile: File, locked: Boolean, recordedAtMillis: Long): Clip? {
         if (!tempFile.exists() || tempFile.length() <= 0L) {
-            tempFile.delete()
+            runCatching { tempFile.delete() }
             return null
         }
         val displayName = buildDisplayName(recordedAtMillis, locked)
-        return try {
+        val clip = try {
             if (isScopedStorage) publishToMediaStore(tempFile, displayName) else publishLegacy(tempFile, displayName)
         } catch (t: Throwable) {
             Log.w(TAG, "Could not publish segment " + displayName, t)
             null
-        } finally {
-            if (tempFile.exists()) tempFile.delete()
         }
+        if (clip != null) {
+            runCatching { if (tempFile.exists()) tempFile.delete() }
+        } else {
+            Log.w(TAG, "Publish failed; keeping temp file " + tempFile.absolutePath)
+        }
+        return clip
     }
 
     private fun buildDisplayName(recordedAtMillis: Long, locked: Boolean): String {
@@ -148,6 +155,11 @@ class ClipStorage(private val context: Context) {
 
     // ------------------------------------------------------------- queries
 
+    /**
+     * Lists only the clips this app created (`BB_*.mp4` / `LOCKED_BB_*.mp4`). The folder
+     * Movies/PickleBlackbox may hold files of the user or other apps, which must never be
+     * treated as loop-recording clips.
+     */
     fun queryAllBlocking(): List<Clip> {
         val clips = ArrayList<Clip>()
         val collection = contentCollection()
@@ -163,7 +175,8 @@ class ClipStorage(private val context: Context) {
         }.getOrNull()?.use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID))
-                clips.add(readClip(cursor, ContentUris.withAppendedId(collection, id)))
+                val clip = readClip(cursor, ContentUris.withAppendedId(collection, id))
+                if (ClipRules.isAppClipName(clip.displayName)) clips.add(clip)
             }
         }
         return clips
@@ -302,6 +315,11 @@ class ClipStorage(private val context: Context) {
     }
 
     private fun deleteBlocking(clip: Clip): Boolean {
+        // Only files this app created may be deleted — never anything else in the folder.
+        if (!ClipRules.isAppClipName(clip.displayName)) {
+            Log.w(TAG, "Refusing to delete a file this app did not create: " + clip.displayName)
+            return false
+        }
         val rowDeleted = runCatching { resolver.delete(clip.uri, null, null) > 0 }.getOrDefault(false)
         if (rowDeleted) return true
         // The MediaStore row may already be gone, or the delete was refused: remove the file.
@@ -316,26 +334,36 @@ class ClipStorage(private val context: Context) {
     // ------------------------------------------------------- loop recording
 
     /**
-     * Deletes the oldest *unlocked* clips until the library fits [limitBytes].
-     * Locked clips are always kept, even when they alone exceed the budget.
+     * Deletes the oldest *unlocked* clips this app owns until they fit [limitBytes].
+     * Locked clips are always kept and do not count towards the budget: a library full of locked
+     * clips must not make the next normal segment delete itself right away.
      */
     fun enforceLimitBlocking(limitBytes: Long) {
         val clips = queryAllBlocking()
-        var total = clips.sumOf { it.sizeBytes }
-        if (total <= limitBytes) return
+        val unlockedTotal = ClipRules.unlockedTotalBytes(
+            clips,
+            name = { it.displayName },
+            size = { it.sizeBytes },
+            locked = { it.isLocked }
+        )
+        if (unlockedTotal <= limitBytes) return
 
-        val unlockedOldestFirst = clips
-            .filter { !it.isLocked }
-            .sortedBy { it.dateAddedSeconds }
-
-        for (clip in unlockedOldestFirst) {
-            if (total <= limitBytes) break
+        val plan = ClipRules.planLoopCleanup(
+            clips,
+            limitBytes,
+            name = { it.displayName },
+            size = { it.sizeBytes },
+            dateAdded = { it.dateAddedSeconds },
+            locked = { it.isLocked }
+        )
+        for (clip in plan) {
             if (deleteBlocking(clip)) {
-                total -= clip.sizeBytes
                 Log.d(TAG, "Loop cleanup removed " + clip.displayName)
             }
         }
-        if (total > limitBytes) {
+
+        val remaining = unlockedTotal - plan.filter { !it.isLocked }.sumOf { it.sizeBytes }
+        if (remaining > limitBytes) {
             Log.w(TAG, "Storage still above budget; locked clips were kept")
         }
     }
@@ -359,7 +387,7 @@ class ClipStorage(private val context: Context) {
     private val isScopedStorage: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
 
-    private fun isLockedName(name: String): Boolean = name.startsWith(LOCKED_PREFIX)
+    private fun isLockedName(name: String): Boolean = ClipRules.isLockedName(name)
 
     private fun stripLockedPrefix(name: String): String =
         if (name.startsWith(LOCKED_PREFIX)) name.removePrefix(LOCKED_PREFIX) else name
@@ -368,7 +396,7 @@ class ClipStorage(private val context: Context) {
         private const val TAG = "ClipStorage"
 
         const val FOLDER = "PickleBlackbox"
-        const val LOCKED_PREFIX = "LOCKED_"
+        const val LOCKED_PREFIX = ClipRules.LOCKED_PREFIX
         const val MIME_TYPE = "video/mp4"
 
         val RELATIVE_PATH: String = Environment.DIRECTORY_MOVIES + "/" + FOLDER

@@ -86,6 +86,8 @@
     <string name="toast_saved">저장됨: %1$s</string>
     <string name="toast_saved_locked">잠금 영상 저장됨: %1$s</string>
     <string name="toast_save_failed">영상 저장에 실패했습니다.</string>
+    <string name="toast_save_failed_kept">영상 저장에 실패했습니다. 원본은 앱 내부에 보관했습니다.</string>
+    <string name="toast_no_camera_permission">카메라 권한이 없어 녹화할 수 없습니다.</string>
     <string name="toast_settings_saved">설정이 저장되었습니다.</string>
     <string name="toast_no_mic_permission">마이크 권한이 없어 무음으로 녹화합니다.</string>
     <string name="dialog_delete_title">영상을 삭제할까요?</string>
