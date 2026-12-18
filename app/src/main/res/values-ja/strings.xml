@@ -91,4 +91,7 @@
     <string name="dialog_delete_title">この映像を削除しますか？</string>
     <string name="dialog_delete_message">%1$s\n削除した映像は元に戻せません。</string>
     <string name="toast_delete_done">削除しました。</string>
+
+    <string name="settings_share_app">アプリを共有</string>
+    <string name="share_app_text">RoadEyeCam — 車載ドライブレコーダーアプリ\n%1$s</string>
 </resources>

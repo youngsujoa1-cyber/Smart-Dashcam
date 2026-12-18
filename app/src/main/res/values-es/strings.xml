@@ -91,4 +91,7 @@
     <string name="dialog_delete_title">¿Eliminar este vídeo?</string>
     <string name="dialog_delete_message">%1$s\nLos vídeos eliminados no se pueden recuperar.</string>
     <string name="toast_delete_done">Eliminado.</string>
+
+    <string name="settings_share_app">Compartir app</string>
+    <string name="share_app_text">RoadEyeCam — app de cámara para el coche (dashcam)\n%1$s</string>
 </resources>

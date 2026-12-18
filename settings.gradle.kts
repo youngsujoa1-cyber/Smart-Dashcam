@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PickleBlackbox"
+rootProject.name = "RoadEyeCam"
 include(":app")

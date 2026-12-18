@@ -91,4 +91,7 @@
     <string name="dialog_delete_title">要删除这段录像吗？</string>
     <string name="dialog_delete_message">%1$s\n删除后无法恢复。</string>
     <string name="toast_delete_done">已删除。</string>
+
+    <string name="settings_share_app">分享应用</string>
+    <string name="share_app_text">RoadEyeCam — 车载行车记录仪应用\n%1$s</string>
 </resources>

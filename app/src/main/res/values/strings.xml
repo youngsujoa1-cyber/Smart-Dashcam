@@ -93,4 +93,7 @@
     <string name="dialog_delete_title">영상을 삭제할까요?</string>
     <string name="dialog_delete_message">%1$s\n삭제한 영상은 복구할 수 없습니다.</string>
     <string name="toast_delete_done">삭제했습니다.</string>
+
+    <string name="settings_share_app">앱 공유하기</string>
+    <string name="share_app_text">RoadEyeCam — 차량용 블랙박스 앱\n%1$s</string>
 </resources>

@@ -17,15 +17,22 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.pickle.blackbox"
-    compileSdk = 35
+    namespace = "com.topster.roadeyecam"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.pickle.blackbox"
+        applicationId = "com.topster.roadeyecam"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 13
-        versionName = "1.2.9"
+        targetSdk = 36
+        versionCode = 14
+        versionName = "1.3.0"
+
+        // AdMob 앱 ID — 기본(debug)은 Google 공식 테스트 ID, release 는 buildTypes 에서 실제 ID 로 바꾼다.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        // AdMob 광고 단위 ID — debug 는 Google 공식 테스트 단위, release 는 실제 단위로 바꾼다.
+        // (release dex 에 테스트 ID 문자열이 남지 않도록 상수가 아니라 빌드 설정으로 넣는다.)
+        buildConfigField("String", "ADMOB_BANNER_UNIT_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
 
         vectorDrawables {
             useSupportLibrary = true
@@ -64,6 +71,11 @@ android {
             )
             // Play 스토어 업로드용 서명 — keystore.properties 가 있을 때만 붙는다.
             signingConfigs.findByName("release")?.let { signingConfig = it }
+
+            // release 빌드는 실제 AdMob ID (RoadEyeCam, projects/admob-ids.md) 사용
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-4832055633016363~2504054923"
+            buildConfigField("String", "ADMOB_BANNER_UNIT_ID", "\"ca-app-pub-4832055633016363/8080523078\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"ca-app-pub-4832055633016363/7253209919\"")
         }
     }
 
@@ -78,6 +90,12 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
+    }
+
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = false
     }
 
     packaging {
@@ -106,6 +124,8 @@ dependencies {
     implementation(libs.guava)
 
     implementation(libs.play.services.ads)
+    // 인앱 리뷰(별점 팝업)
+    implementation(libs.play.review.ktx)
 
     testImplementation(libs.junit)
 }

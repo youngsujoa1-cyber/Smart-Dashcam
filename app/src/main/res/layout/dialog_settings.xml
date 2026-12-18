@@ -13,7 +13,7 @@
         android:paddingBottom="8dp">
 
         <TextView
-            style="@style/TextAppearance.PickleBlackbox.HudLabel"
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_language_title" />
@@ -33,7 +33,7 @@
             android:textSize="11sp" />
 
         <TextView
-            style="@style/TextAppearance.PickleBlackbox.HudLabel"
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_segment_title" />
@@ -67,7 +67,7 @@
         </RadioGroup>
 
         <TextView
-            style="@style/TextAppearance.PickleBlackbox.HudLabel"
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -103,7 +103,7 @@
             android:textSize="11sp" />
 
         <TextView
-            style="@style/TextAppearance.PickleBlackbox.HudLabel"
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -161,5 +161,14 @@
             android:text="@string/settings_note"
             android:textColor="@color/bb_text_dim"
             android:textSize="11sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareApp"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/settings_share_app"
+            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>

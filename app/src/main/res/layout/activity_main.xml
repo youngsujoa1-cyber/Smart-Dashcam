@@ -44,7 +44,7 @@
 
             <TextView
                 android:id="@+id/tvRecordState"
-                style="@style/TextAppearance.PickleBlackbox.HudLabel"
+                style="@style/TextAppearance.RoadEyeCam.HudLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
@@ -58,7 +58,7 @@
 
             <TextView
                 android:id="@+id/tvSegment"
-                style="@style/TextAppearance.PickleBlackbox.HudLabel"
+                style="@style/TextAppearance.RoadEyeCam.HudLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="10dp"
@@ -66,7 +66,7 @@
 
             <TextView
                 android:id="@+id/tvTimer"
-                style="@style/TextAppearance.PickleBlackbox.Timer"
+                style="@style/TextAppearance.RoadEyeCam.Timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/hud_timer_placeholder" />
@@ -81,7 +81,7 @@
 
             <TextView
                 android:id="@+id/tvDateTime"
-                style="@style/TextAppearance.PickleBlackbox.HudValue"
+                style="@style/TextAppearance.RoadEyeCam.HudValue"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -89,7 +89,7 @@
 
             <TextView
                 android:id="@+id/tvLens"
-                style="@style/TextAppearance.PickleBlackbox.HudValue"
+                style="@style/TextAppearance.RoadEyeCam.HudValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/hud_lens_back" />
@@ -104,7 +104,7 @@
 
             <TextView
                 android:id="@+id/tvSpeed"
-                style="@style/TextAppearance.PickleBlackbox.HudValue"
+                style="@style/TextAppearance.RoadEyeCam.HudValue"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -112,7 +112,7 @@
 
             <TextView
                 android:id="@+id/tvStorage"
-                style="@style/TextAppearance.PickleBlackbox.HudLabel"
+                style="@style/TextAppearance.RoadEyeCam.HudLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/hud_idle" />
@@ -120,7 +120,7 @@
 
         <TextView
             android:id="@+id/tvLockBadge"
-            style="@style/TextAppearance.PickleBlackbox.HudLabel"
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

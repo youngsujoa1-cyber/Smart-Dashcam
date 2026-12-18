@@ -91,4 +91,7 @@
     <string name="dialog_delete_title">Delete this video?</string>
     <string name="dialog_delete_message">%1$s\nDeleted videos cannot be recovered.</string>
     <string name="toast_delete_done">Deleted.</string>
+
+    <string name="settings_share_app">Share app</string>
+    <string name="share_app_text">RoadEyeCam — dashcam app for your car\n%1$s</string>
 </resources>

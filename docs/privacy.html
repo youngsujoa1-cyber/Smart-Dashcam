@@ -77,14 +77,14 @@
   <!-- ================= KOREAN ================= -->
   <section id="ko">
     <h1>개인정보처리방침</h1>
-    <p class="sub">RoadEyeCam · 개발자 Topster · 시행일 2026년 11월 23일</p>
+    <p class="sub">RoadEyeCam · 개발자 Topster · 시행일 2026년 11월 23일 (최종 수정 2026년 12월 18일)</p>
 
     <div class="card">
       <div class="meta">
-        <span><b>앱 이름</b> RoadEyeCam (패키지: com.pickle.blackbox)</span>
+        <span><b>앱 이름</b> RoadEyeCam (패키지: com.topster.roadeyecam)</span>
         <span><b>개발자</b> Topster</span>
         <span><b>문의</b> <a href="mailto:youngsujoa1@gmail.com">youngsujoa1@gmail.com</a></span>
-        <span><b>시행일</b> 2026년 11월 23일</span>
+        <span><b>시행일</b> 2026년 11월 23일 (최종 수정 2026년 12월 18일)</span>
       </div>
     </div>
 
@@ -99,7 +99,7 @@
       <table>
         <tr>
           <th>카메라</th>
-          <td>대시캠 영상 녹화. 녹화된 영상은 기기 저장공간(내부 저장소의 앱 전용 폴더)에만 저장되며 외부로 전송되지 않습니다.</td>
+          <td>대시캠 영상 녹화. 녹화된 영상은 기기의 공용 <b>Movies/RoadEyeCam</b> 폴더에만 저장되며 외부로 전송되지 않습니다.</td>
         </tr>
         <tr>
           <th>마이크</th>
@@ -111,7 +111,7 @@
         </tr>
         <tr>
           <th>저장공간</th>
-          <td>반복 녹화(루프 녹화)된 영상 클립과 이용자가 직접 잠금 처리한 클립을 기기에 저장하고, 저장 용량이 부족하면 오래된 일반 클립을 자동으로 정리합니다. 이용자가 직접 찍은 사진·영상 등 다른 파일에는 접근하지 않습니다.</td>
+          <td>반복 녹화(루프 녹화)된 영상 클립과 이용자가 직접 잠금 처리한 클립을 기기의 공용 <b>Movies/RoadEyeCam</b> 폴더에 저장하고, 저장 용량이 부족하면 오래된 일반 클립을 자동으로 정리합니다. 앱이 만든 파일(BB_*.mp4, LOCKED_BB_*.mp4)만 다루며 이용자가 직접 찍은 사진·영상 등 다른 파일에는 접근하지 않습니다. Android 9 이하에서는 이 폴더에 쓰기 위해 저장공간 권한을 사용합니다.</td>
         </tr>
         <tr>
           <th>알림</th>
@@ -132,8 +132,8 @@
 
       <h2>4. 보관 및 파기</h2>
       <ul>
-        <li>녹화 영상·음성, 잠금 클립은 모두 <b>이용자의 기기</b>에 저장됩니다. 개발자는 이 파일에 접근할 수 없습니다.</li>
-        <li>앱 안의 갤러리에서 파일을 삭제하거나, 앱을 삭제(제거)하면 해당 파일도 함께 삭제됩니다.</li>
+        <li>녹화 영상·음성, 잠금 클립은 모두 <b>이용자의 기기</b>의 공용 Movies/RoadEyeCam 폴더에 저장됩니다. 개발자는 이 파일에 접근할 수 없습니다.</li>
+        <li>앱을 삭제(제거)해도 이미 저장된 녹화 파일은 <b>이용자가 직접 지우기 전까지 기기에 남을 수 있습니다</b>(특히 Android 9 이하의 공용 폴더). 앱 안의 갤러리나 기기의 갤러리·파일 관리자에서 원할 때 지울 수 있습니다.</li>
         <li>개발자는 별도로 보관하는 개인정보가 없으므로 파기할 개인정보도 없습니다. 문의 과정에서 이메일로 받은 내용은 문의 처리 목적으로만 사용하고 처리 완료 후 지체 없이 삭제합니다.</li>
       </ul>
 
@@ -148,7 +148,7 @@
       <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다. 앱은 운전 중 사용을 전제로 하므로 만 18세 이상 이용자를 권장합니다.</p>
 
       <h2>7. 안전성 확보 조치</h2>
-      <p>녹화 파일은 앱 전용 저장 영역에 보관되어 다른 앱이 임의로 접근하기 어렵습니다. 앱이 외부로 전송하는 통신은 광고 SDK의 통신뿐이며, 해당 통신은 HTTPS로 암호화됩니다.</p>
+      <p>녹화 파일은 기기의 공용 Movies/RoadEyeCam 폴더에 보관되므로 기기의 갤러리·파일 관리자에서 재생·관리할 수 있고, 다른 앱도 이 폴더의 파일을 읽을 수 있습니다. 앱이 외부로 전송하는 통신은 광고 SDK의 통신뿐이며, 해당 통신은 HTTPS로 암호화됩니다.</p>
 
       <h2>8. 방침의 변경</h2>
       <p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경이 있는 경우 앱 업데이트 또는 본 페이지를 통해 안내합니다.</p>
@@ -160,21 +160,21 @@
         <li>이메일: <a href="mailto:youngsujoa1@gmail.com">youngsujoa1@gmail.com</a></li>
       </ul>
 
-      <p class="sub" style="margin-top:22px">본 방침은 2026년 11월 23일부터 적용됩니다.</p>
+      <p class="sub" style="margin-top:22px">본 방침은 2026년 11월 23일부터 적용되며, 2026년 12월 18일 마지막으로 수정되었습니다.</p>
     </div>
   </section>
 
   <!-- ================= ENGLISH ================= -->
   <section id="en" hidden>
     <h1>Privacy Policy</h1>
-    <p class="sub">RoadEyeCam · Developer Topster · Effective November 23, 2026</p>
+    <p class="sub">RoadEyeCam · Developer Topster · Effective November 23, 2026 (last updated December 18, 2026)</p>
 
     <div class="card">
       <div class="meta">
-        <span><b>App</b> RoadEyeCam (package: com.pickle.blackbox)</span>
+        <span><b>App</b> RoadEyeCam (package: com.topster.roadeyecam)</span>
         <span><b>Developer</b> Topster</span>
         <span><b>Contact</b> <a href="mailto:youngsujoa1@gmail.com">youngsujoa1@gmail.com</a></span>
-        <span><b>Effective date</b> November 23, 2026</span>
+        <span><b>Effective date</b> November 23, 2026 (last updated December 18, 2026)</span>
       </div>
     </div>
 
@@ -189,7 +189,7 @@
       <table>
         <tr>
           <th>Camera</th>
-          <td>Used only to record dashcam video. Recorded clips are saved only in the App’s private folder on the device and are never transmitted.</td>
+          <td>Used only to record dashcam video. Recorded clips are saved only in the shared <b>Movies/RoadEyeCam</b> folder on the device and are never transmitted.</td>
         </tr>
         <tr>
           <th>Microphone</th>
@@ -201,7 +201,7 @@
         </tr>
         <tr>
           <th>Storage</th>
-          <td>Used to save loop-recorded clips and clips the user locked manually, and to automatically remove the oldest ordinary clips when space runs low. The App does not access your other files such as your own photos or videos.</td>
+          <td>Used to save loop-recorded clips and clips the user locked manually in the shared <b>Movies/RoadEyeCam</b> folder, and to automatically remove the oldest ordinary clips when space runs low. It only handles files it created (BB_*.mp4, LOCKED_BB_*.mp4) and does not access your other files such as your own photos or videos. On Android 9 and older, storage permission is used to write to this folder.</td>
         </tr>
         <tr>
           <th>Notifications</th>
@@ -222,8 +222,8 @@
 
       <h2>4. Retention and deletion</h2>
       <ul>
-        <li>All recorded video, audio and locked clips are stored <b>on your device</b>. The Developer cannot access them.</li>
-        <li>Deleting clips in the App’s gallery, or uninstalling the App, removes those files.</li>
+        <li>All recorded video, audio and locked clips are stored <b>on your device</b> in the shared Movies/RoadEyeCam folder. The Developer cannot access them.</li>
+        <li>Uninstalling the App does not necessarily remove clips that were already saved: they <b>may remain on your device until you delete them yourself</b> (especially in the shared folder on Android 9 and older). You can delete them anytime in the App’s gallery, or in your device’s gallery or file manager.</li>
         <li>The Developer keeps no personal data separately, so there is nothing to delete. Support emails you send are used only to answer your inquiry and are deleted promptly afterwards.</li>
       </ul>
 
@@ -238,7 +238,7 @@
       <p>The App is not directed to children under 14 and does not knowingly collect their personal information. Because the App is intended for use while driving, it is recommended for users aged 18 or older.</p>
 
       <h2>7. Security</h2>
-      <p>Recorded files are kept in the App’s private storage area, which other apps cannot readily access. The only outbound network traffic is the advertising SDK’s, and that traffic is encrypted over HTTPS.</p>
+      <p>Recorded files are kept in the shared Movies/RoadEyeCam folder on the device, so they can be played and managed from the device’s gallery or file manager, and other apps can read files in this folder. The only outbound network traffic is the advertising SDK’s, and that traffic is encrypted over HTTPS.</p>
 
       <h2>8. Changes to this policy</h2>
       <p>If this policy changes, the change and its effective date will be posted on this page. Significant changes will also be noted in an App update or on this page.</p>
@@ -250,7 +250,7 @@
         <li>Email: <a href="mailto:youngsujoa1@gmail.com">youngsujoa1@gmail.com</a></li>
       </ul>
 
-      <p class="sub" style="margin-top:22px">This policy is effective from November 23, 2026.</p>
+      <p class="sub" style="margin-top:22px">This policy is effective from November 23, 2026, and was last updated on December 18, 2026.</p>
     </div>
   </section>
 

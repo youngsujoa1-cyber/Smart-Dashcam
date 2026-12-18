@@ -6,7 +6,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 
 | 항목 | 값 |
 | --- | --- |
-| 앱 이름 | RoadEyeCam (`com.pickle.blackbox`) |
+| 앱 이름 | RoadEyeCam (`com.topster.roadeyecam`) |
 | 버전 | 1.2.9 (versionCode 13) |
 | 플랫폼 | Android (Kotlin) |
 | minSdk / targetSdk / compileSdk | 26 / 35 / 35 |
@@ -92,9 +92,9 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 ### 1.4 블랙박스 루프 녹화
 - 녹화를 **구간(1분 / 3분 / 5분)** 으로 쪼개 저장하고, 구간이 끝나면 자동으로 다음 구간을 이어서 녹화합니다.
 - **저장 용량 한도(1GB / 2GB / 5GB)** 를 넘으면 가장 오래된 *일반* 영상을 자동 삭제합니다.
-- 저장 위치: **`Movies/PickleBlackbox`** (MediaStore). 갤러리·파일 탐색기에서 바로 재생됩니다.
+- 저장 위치: **`Movies/RoadEyeCam`** (MediaStore). 갤러리·파일 탐색기에서 바로 재생됩니다.
   - Android 10(API 29)+ : `MediaStore.Video` + `RELATIVE_PATH` + `IS_PENDING`
-  - Android 9(API 28)- : 공용 `Movies/PickleBlackbox` 폴더 + `MediaScanner`
+  - Android 9(API 28)- : 공용 `Movies/RoadEyeCam` 폴더 + `MediaScanner`
 - 촬영 중에는 임시 파일(`Android/data/<패키지>/files/segments`)에 쓰고, 구간이 끝나면 MediaStore로 게시한 뒤
   임시 파일을 지웁니다. 비정상 종료로 남은 임시 파일은 다음 실행 때 정리합니다.
 
@@ -133,7 +133,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 
 ### 1.10 GitHub Actions 자동 APK 빌드
 - `.github/workflows/build-apk.yml`: `actions/checkout@v4` → `setup-java`(JDK 17) → `setup-gradle`(8.9)
-  → wrapper 확인/생성 → `./gradlew assembleDebug` → `pickle-blackbox-debug-apk` 아티팩트 업로드.
+  → wrapper 확인/생성 → `./gradlew assembleDebug` → `roadeyecam-debug-apk` 아티팩트 업로드.
 - `main` 푸시 또는 Actions 탭의 **Run workflow** 로 실행됩니다.
 - 워크플로 파일은 저장소의 GitHub App 연결에 **Workflows 쓰기 권한**이 있어야 푸시할 수 있습니다.
 
@@ -166,7 +166,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
   파일을 삭제합니다. 실패하면 임시 파일을 보존하고 `toast_save_failed_kept` 로 사용자에게 알립니다.
 - **루프 용량 계산**: 잠긴 클립(`LOCKED_`)은 예산에서 제외합니다(잠긴 영상이 많아도 새 일반 녹화가
   곧바로 지워지지 않음). 조회·삭제는 우리 앱이 만든 `BB_*.mp4` / `LOCKED_BB_*.mp4` 만 대상으로
-  해서 `Movies/PickleBlackbox` 폴더의 다른 파일은 건드리지 않습니다(`media/ClipRules.kt`).
+  해서 `Movies/RoadEyeCam` 폴더의 다른 파일은 건드리지 않습니다(`media/ClipRules.kt`).
 - **녹화 시작 실패 복구**: `startSegment()` 예외 시 `onError` + `onRecordingStopped` 를 함께 호출해
   UI 가 '녹화 중' 에 갇히지 않습니다. 카메라 권한 없이 시작 요청이 오면 대기하지 않고 바로 알리고 종료합니다.
 - **배터리**: 설정의 `속도 표시` 가 OFF 면 `SpeedTracker`(GPS) 를 아예 시작하지 않고, 끄면 이미 도던
@@ -200,7 +200,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 > Gradle 래퍼(`gradlew`, `gradle/wrapper/gradle-wrapper.jar`)가 포함되어 있어 별도 Gradle 설치 없이 빌드됩니다.
 
 ### 2.3 디버그 빌드 정보
-- 패키지명: `com.pickle.blackbox.debug` (정식 빌드와 함께 설치 가능)
+- 패키지명: `com.topster.roadeyecam.debug` (정식 빌드와 함께 설치 가능)
 - 앱 이름: **RoadEyeCam**
 - 서명: 디버그 키 자동 서명 (Play 업로드는 4장 참고)
 
@@ -270,11 +270,11 @@ MobileAds.setRequestConfiguration(
 
 | 구분 | 경로 / 규칙 |
 | --- | --- |
-| 공개 저장소 | `Movies/PickleBlackbox/` (MediaStore) |
+| 공개 저장소 | `Movies/RoadEyeCam/` (MediaStore) |
 | 일반 영상 | `BB_20261122_215830.mp4` (촬영 시작 시각) |
 | 잠금 영상 | `LOCKED_BB_20261122_215830.mp4` (용량 정리 제외) |
-| 임시 파일 | `Android/data/com.pickle.blackbox/files/segments/seg_<millis>.mp4` (게시 후 삭제) |
-| 설정 | `SharedPreferences` → `pickle_blackbox_settings` |
+| 임시 파일 | `Android/data/com.topster.roadeyecam/files/segments/seg_<millis>.mp4` (게시 후 삭제) |
+| 설정 | `SharedPreferences` → `roadeyecam_settings` |
 
 용량 정리는 **잠금이 아닌** 영상만 오래된 순서로 삭제하며, 잠금 영상만으로 한도를 넘으면 잠금 영상을 유지하고
 로그만 남깁니다(사용자가 잠근 영상을 임의로 지우지 않기 위함).
@@ -301,7 +301,7 @@ blackbox-app/
     ├── proguard-rules.pro
     └── src/main/
         ├── AndroidManifest.xml
-        ├── java/com/pickle/blackbox/
+        ├── java/com/topster/roadeyecam/
         │   ├── BlackboxApp.kt               # Application: 설정/저장소/광고 싱글턴 + 앱 언어 적용
         │   ├── ads/
         │   │   ├── AdConfig.kt              # ★ 실제 광고 단위 ID 교체 위치
@@ -344,7 +344,7 @@ blackbox-app/
 | `WAKE_LOCK` | 화면이 꺼진 동안 녹화 파이프라인이 멈추지 않도록 CPU 유지 | 화면 꺼짐 시 프레임이 끊길 수 있음 |
 | `POST_NOTIFICATIONS` (API 33+) | 녹화 중 상시 알림 표시 | 녹화는 되지만 알림이 보이지 않음 |
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_CAMERA` / `_MICROPHONE` / `_LOCATION` | 백그라운드(화면 꺼짐) 녹화 | 서비스 시작 불가 |
-| `WRITE_EXTERNAL_STORAGE` (≤ API 28) | 구형 기기에서 `Movies/PickleBlackbox` 쓰기 | 저장 실패 안내 |
+| `WRITE_EXTERNAL_STORAGE` (≤ API 28) | 구형 기기에서 `Movies/RoadEyeCam` 쓰기 | 저장 실패 안내 |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | AdMob 광고 | 광고만 미표시 |
 
 > 서비스는 `foregroundServiceType="camera|microphone|location"` 으로 선언되어 있고, 실행 시에는
@@ -387,8 +387,8 @@ blackbox-app/
 | 녹화 중 알림이 안 보임 | 알림 권한(POST_NOTIFICATIONS) 허용 여부 |
 | 녹화가 계속되고 있음 | 상시 알림의 **중지** 를 누르거나 앱에서 정지 |
 | `SDK location not found` | `local.properties` 에 `sdk.dir=...` 또는 `ANDROID_HOME` 설정 |
-| 빌드는 되는데 설치 실패 | 디버그는 `com.pickle.blackbox.debug` 로 설치됩니다(서명 충돌 시 기존 앱 삭제) |
-| 저장된 영상이 안 보임 | 권한 허용 여부, 갤러리 앱 새로고침. 파일은 `Movies/PickleBlackbox` |
+| 빌드는 되는데 설치 실패 | 디버그는 `com.topster.roadeyecam.debug` 로 설치됩니다(서명 충돌 시 기존 앱 삭제) |
+| 저장된 영상이 안 보임 | 권한 허용 여부, 갤러리 앱 새로고침. 파일은 `Movies/RoadEyeCam` |
 | 광고가 안 뜸 | 인터넷 연결, 테스트 ID는 즉시 채워짐(빈 화면이면 SDK 초기화 로그 확인) |
 | 백그라운드 녹화 영상이 정지 화면 | 1.2.3 에서 오프스크린 프리뷰 서피스 + `PARTIAL_WAKE_LOCK` 으로 수정. 최신 APK 설치 후 확인 |
 | 전면 카메라 영상이 세로(9:16)로 저장 | 1.2.6 에서 방향 변경 시 세션 재바인딩(`CameraController.rebind()`)으로 수정. 1.2.4 의 `setTargetRotation` 만으로는 Samsung 에서 인코더 방향이 따라오지 않았습니다. 최신 APK 설치 후 확인 |
