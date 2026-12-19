@@ -17,6 +17,20 @@
         app:layout_constraintTop_toTopOf="parent"
         app:scaleType="fillCenter" />
 
+    <!--
+      Solid bar behind the transparent status bar (height = status bar inset, set in
+      MainActivity.applySystemBarInsets). Without it the live preview runs behind the status
+      bar icons and the battery icon flickers while charging.
+    -->
+    <View
+        android:id="@+id/statusBarCover"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@android:color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- HUD -->
     <LinearLayout
         android:id="@+id/hudPanel"

@@ -57,12 +57,17 @@
     <string name="settings_orientation_auto">Auto (device orientation)</string>
     <string name="settings_orientation_landscape">Fixed landscape (16:9)</string>
     <string name="settings_orientation_note">Fixed landscape: always saved as 16:9 landscape, even when the recording starts upright.</string>
+    <string name="settings_quality_title">Recording quality</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) lowers heat and storage use. The default FHD gives the sharpest view for reading licence plates.</string>
     <string name="settings_storage_title">Storage limit (normal videos)</string>
     <string name="settings_storage_1gb">1GB</string>
     <string name="settings_storage_2gb">2GB</string>
     <string name="settings_storage_5gb">5GB</string>
     <string name="settings_record_audio">Record sound as well</string>
     <string name="settings_show_speed">Show GPS speed</string>
+    <string name="settings_keep_screen_on">Keep the screen on while recording</string>
     <string name="settings_note">Locked videos are excluded from the storage cleanup.\nSettings apply from the next segment.\nRecording keeps going when you leave the app or turn off the screen.</string>
 
     <!-- Background recording notification -->

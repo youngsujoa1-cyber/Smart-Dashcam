@@ -57,12 +57,17 @@
     <string name="settings_orientation_auto">自动（按设备方向）</string>
     <string name="settings_orientation_landscape">固定横屏（16:9）</string>
     <string name="settings_orientation_note">固定横屏：即使以竖屏开始录像，也始终保存为 16:9 横向。</string>
+    <string name="settings_quality_title">录制画质</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) 可减少发热和存储占用。默认 FHD 对识别车牌最清晰。</string>
     <string name="settings_storage_title">存储容量上限（普通录像）</string>
     <string name="settings_storage_1gb">1GB</string>
     <string name="settings_storage_2gb">2GB</string>
     <string name="settings_storage_5gb">5GB</string>
     <string name="settings_record_audio">同时录制声音</string>
     <string name="settings_show_speed">显示 GPS 速度</string>
+    <string name="settings_keep_screen_on">录制时保持屏幕常亮</string>
     <string name="settings_note">已锁定的录像不参与容量清理。\n设置从下一个录像分段开始生效。\n离开应用或关闭屏幕后仍会继续录像。</string>
 
     <!-- Background recording notification -->

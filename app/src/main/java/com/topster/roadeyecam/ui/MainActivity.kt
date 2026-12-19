@@ -220,6 +220,11 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
             binding.hudPanel.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = hudBaseTopMargin + bars.top
             }
+            // Solid cover behind the transparent status bar: the preview must not run behind the
+            // battery icon (it made the icon flicker while charging).
+            binding.statusBarCover.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                height = bars.top
+            }
             binding.adContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 bottomMargin = maxOf(bars.bottom, bannerMinBottomGap)
             }
@@ -376,7 +381,9 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
     }
 
     private fun applyRecordingUi(recording: Boolean) {
-        binding.previewView.keepScreenOn = recording
+        // Screen-on while recording is opt-in (default OFF): the screen turns off on the system
+        // timeout and the recording keeps running in the background service.
+        binding.previewView.keepScreenOn = recording && settings.keepScreenOn
         binding.btnRecord.setImageResource(
             if (recording) R.drawable.ic_stop else R.drawable.ic_record
         )
@@ -494,6 +501,12 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
         }
         dialogBinding.swAudio.isChecked = settings.recordAudio
         dialogBinding.swSpeed.isChecked = settings.showSpeed
+        dialogBinding.swKeepScreenOn.isChecked = settings.keepScreenOn
+        if (settings.videoQuality == AppSettings.QUALITY_HD) {
+            dialogBinding.rgQuality.check(dialogBinding.rbQualityHd.id)
+        } else {
+            dialogBinding.rgQuality.check(dialogBinding.rbQualityFhd.id)
+        }
         if (settings.landscapeLocked) {
             dialogBinding.rgOrientation.check(dialogBinding.rbOrientationLandscape.id)
         } else {
@@ -533,10 +546,22 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
                 settings.showSpeed = dialogBinding.swSpeed.isChecked
                 settings.landscapeLocked =
                     dialogBinding.rgOrientation.checkedRadioButtonId == R.id.rbOrientationLandscape
+                val quality = if (dialogBinding.rgQuality.checkedRadioButtonId == R.id.rbQualityHd) {
+                    AppSettings.QUALITY_HD
+                } else {
+                    AppSettings.QUALITY_FHD
+                }
+                val qualityChanged = quality != settings.videoQuality
+                settings.videoQuality = quality
+                settings.keepScreenOn = dialogBinding.swKeepScreenOn.isChecked
                 // A 녹화 방향 change takes effect right away, like a real rotation of the phone.
                 service?.refreshOrientation()
                 // 속도 표시 OFF must stop the GPS tracker that was already running.
                 service?.refreshSpeedTracking()
+                // 화질 is baked into the Recorder at bind time: rebuild the session for it.
+                if (qualityChanged) service?.refreshQuality()
+                // The keep-screen-on switch applies to the running recording at once too.
+                binding.previewView.keepScreenOn = isRecordingUi && settings.keepScreenOn
 
                 binding.tvSegment.text = getString(R.string.hud_segment_format, minutes)
                 updateStorageInfo()
@@ -630,7 +655,9 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
                 }
             }
 
-            handler.postDelayed(this, 500L)
+            // The HUD shows a clock and a session timer in whole seconds — one update per second
+            // is enough and halves the UI wakeups during long recordings.
+            handler.postDelayed(this, 1_000L)
         }
     }
 

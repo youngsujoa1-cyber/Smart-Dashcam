@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">Automatisch (Geräteausrichtung)</string>
     <string name="settings_orientation_landscape">Querformat fest (16:9)</string>
     <string name="settings_orientation_note">Querformat fest: wird immer als 16:9-Querformat gespeichert, auch wenn die Aufnahme hochkant startet.</string>
+    <string name="settings_quality_title">Aufnahmequalität</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) verringert Wärme und Speicherbedarf. Das Standard-FHD ist am schärfsten für Kennzeichen.</string>
     <string name="settings_storage_title">Speicherlimit (normale Videos)</string>
     <string name="settings_storage_1gb">1 GB</string>
     <string name="settings_storage_2gb">2 GB</string>
     <string name="settings_storage_5gb">5 GB</string>
     <string name="settings_record_audio">Ton mitaufnehmen</string>
     <string name="settings_show_speed">GPS-Geschwindigkeit anzeigen</string>
+    <string name="settings_keep_screen_on">Bildschirm während der Aufnahme anlassen</string>
     <string name="settings_note">Gesperrte Videos werden nicht automatisch gelöscht.\nEinstellungen gelten ab dem nächsten Segment.\nDie Aufnahme läuft weiter, wenn du die App verlässt oder der Bildschirm aus ist.</string>
     <string name="settings_share_app">App teilen</string>
     <string name="share_app_text">RoadEyeCam — Dashcam-App fürs Auto\n%1$s</string>

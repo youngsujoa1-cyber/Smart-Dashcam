@@ -34,6 +34,23 @@ class AppSettings(context: Context) {
         set(value) = prefs.edit { putBoolean(KEY_SHOW_SPEED, value) }
 
     /**
+     * 녹화 화질: [QUALITY_FHD] (기본, 1080p) 또는 [QUALITY_HD] (720p 절전).
+     * HD 는 장시간 운행·여름철·충전 중 발열과 저장 용량 부담을 줄이는 선택지이고, 번호판 판독에는
+     * 기본 FHD 가 가장 유리하다.
+     */
+    var videoQuality: String
+        get() = normalizeQuality(prefs.getString(KEY_VIDEO_QUALITY, QUALITY_FHD))
+        set(value) = prefs.edit { putString(KEY_VIDEO_QUALITY, value) }
+
+    /**
+     * 녹화 중 화면 켜짐 유지. 기본 OFF — 화면은 시스템 타임아웃대로 꺼지고(배터리 절약) 녹화는
+     * 백그라운드 서비스와 wake lock 으로 계속된다.
+     */
+    var keepScreenOn: Boolean
+        get() = prefs.getBoolean(KEY_KEEP_SCREEN_ON, DEFAULT_KEEP_SCREEN_ON)
+        set(value) = prefs.edit { putBoolean(KEY_KEEP_SCREEN_ON, value) }
+
+    /**
      * 녹화 방향. false = 자동 (follow how the phone is really held), true = 가로 고정
      * (always record 16:9 landscape, whatever way the phone is held or the app was started).
      */
@@ -86,6 +103,8 @@ class AppSettings(context: Context) {
         private const val KEY_RECORD_AUDIO = "record_audio"
         private const val KEY_SHOW_SPEED = "show_speed"
         private const val KEY_LANDSCAPE_LOCKED = "landscape_locked"
+        private const val KEY_VIDEO_QUALITY = "video_quality"
+        private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
         private const val KEY_LANGUAGE_TAG = "language_tag"
         private const val KEY_HAS_SELECTED_LANGUAGE = "has_selected_language"
         private const val KEY_REVIEW_LAUNCHES = "review_launches"
@@ -97,5 +116,16 @@ class AppSettings(context: Context) {
 
         /** 녹화 방향 default: 자동. */
         const val DEFAULT_LANDSCAPE_LOCKED = false
+
+        /** 녹화 화질 값. [QUALITY_FHD] 가 기본, [QUALITY_HD] 는 720p 절전 화질. */
+        const val QUALITY_FHD = "FHD"
+        const val QUALITY_HD = "HD"
+
+        /** 녹화 중 화면 켜짐 유지 default: OFF (화면이 꺼져도 녹화는 계속된다). */
+        const val DEFAULT_KEEP_SCREEN_ON = false
+
+        /** 저장된 화질 값을 알려진 값으로 정규화 — 모르는 값은 기본 FHD. */
+        fun normalizeQuality(value: String?): String =
+            if (value == QUALITY_HD) QUALITY_HD else QUALITY_FHD
     }
 }

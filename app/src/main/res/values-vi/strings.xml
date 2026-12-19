@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">Tự động (theo thiết bị)</string>
     <string name="settings_orientation_landscape">Cố định ngang (16:9)</string>
     <string name="settings_orientation_note">Cố định ngang: luôn lưu ở dạng ngang 16:9, kể cả khi bắt đầu quay ở dạng dọc.</string>
+    <string name="settings_quality_title">Chất lượng ghi hình</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) giúp giảm nhiệt và dung lượng lưu trữ. FHD mặc định cho hình ảnh sắc nét nhất để đọc biển số.</string>
     <string name="settings_storage_title">Giới hạn lưu trữ (video thường)</string>
     <string name="settings_storage_1gb">1 GB</string>
     <string name="settings_storage_2gb">2 GB</string>
     <string name="settings_storage_5gb">5 GB</string>
     <string name="settings_record_audio">Ghi cả âm thanh</string>
     <string name="settings_show_speed">Hiển thị tốc độ GPS</string>
+    <string name="settings_keep_screen_on">Giữ màn hình bật khi ghi hình</string>
     <string name="settings_note">Video đã khóa được loại khỏi dọn dẹp bộ nhớ.\nCài đặt áp dụng từ đoạn tiếp theo.\nGhi vẫn tiếp tục khi bạn rời ứng dụng hoặc tắt màn hình.</string>
     <string name="settings_share_app">Chia sẻ ứng dụng</string>
     <string name="share_app_text">RoadEyeCam — ứng dụng camera hành trình cho xe của bạn\n%1$s</string>

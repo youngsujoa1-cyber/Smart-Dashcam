@@ -57,12 +57,17 @@
     <string name="settings_orientation_auto">自動（端末の向き）</string>
     <string name="settings_orientation_landscape">横向き固定（16:9）</string>
     <string name="settings_orientation_note">横向き固定：縦向きで録画を始めても、常に 16:9 の横向きで保存します。</string>
+    <string name="settings_quality_title">録画画質</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) は発熱と保存容量を抑える省電力画質です。既定の FHD のほうがナンバープレートが鮮明に読めます。</string>
     <string name="settings_storage_title">保存容量の上限（通常映像）</string>
     <string name="settings_storage_1gb">1GB</string>
     <string name="settings_storage_2gb">2GB</string>
     <string name="settings_storage_5gb">5GB</string>
     <string name="settings_record_audio">音声も録音する</string>
     <string name="settings_show_speed">GPS 速度を表示</string>
+    <string name="settings_keep_screen_on">録画中は画面を点灯したままにする</string>
     <string name="settings_note">ロックした映像は容量整理の対象外です。\n設定は次の録画区間から適用されます。\n録画はアプリを離れても、画面を消しても続きます。</string>
 
     <!-- Background recording notification -->

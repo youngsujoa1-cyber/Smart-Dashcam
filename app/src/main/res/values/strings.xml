@@ -59,12 +59,17 @@
     <string name="settings_orientation_auto">자동 (기기 방향)</string>
     <string name="settings_orientation_landscape">가로 고정 (16:9)</string>
     <string name="settings_orientation_note">가로 고정: 세로로 녹화를 시작해도 항상 16:9 가로로 저장합니다.</string>
+    <string name="settings_quality_title">녹화 화질</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD(720p)는 발열과 저장 공간을 줄이는 절전 화질입니다. 기본 FHD가 번호판 판독에 더 선명합니다.</string>
     <string name="settings_storage_title">저장 용량 한도 (일반 영상)</string>
     <string name="settings_storage_1gb">1GB</string>
     <string name="settings_storage_2gb">2GB</string>
     <string name="settings_storage_5gb">5GB</string>
     <string name="settings_record_audio">소리 함께 녹음</string>
     <string name="settings_show_speed">GPS 속도 표시</string>
+    <string name="settings_keep_screen_on">녹화 중 화면 켜짐 유지</string>
     <string name="settings_note">잠금된 영상은 용량 한도 정리에서 제외됩니다.\n설정은 다음 녹화 구간부터 적용됩니다.\n녹화는 앱을 나가거나 화면을 꺼도 계속됩니다.</string>
 
     <!-- Background recording notification -->

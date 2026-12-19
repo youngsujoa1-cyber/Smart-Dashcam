@@ -228,7 +228,11 @@ class RecordingService : Service(), LifecycleOwner {
     }
 
     fun setPreviewTarget(provider: Preview.SurfaceProvider?) {
-        if (::cameraController.isInitialized) cameraController.setPreviewSurfaceProvider(provider)
+        if (!::cameraController.isInitialized) return
+        // The preview stream switches between the screen's full resolution and the tiny
+        // offscreen one when the app goes to the background / comes back: that needs a rebuilt
+        // session (while recording the running segment is finalized first, nothing is lost).
+        if (cameraController.setPreviewSurfaceProvider(provider)) requestSessionRebind()
     }
 
     // --------------------------------------------------------------- recording API
@@ -381,6 +385,28 @@ class RecordingService : Service(), LifecycleOwner {
 
     /** Re-applies the 속도 표시 setting: GPS updates only run while the speed readout is on. */
     fun refreshSpeedTracking() = applySpeedTracking()
+
+    /** Re-applies the 화질 setting: the session is rebuilt so the next Recorder uses it. */
+    fun refreshQuality() = requestSessionRebind()
+
+    /**
+     * Rebuilds the camera session so the next bind builds its use cases with the current
+     * settings (영상 화질) and the current preview stream mode (screen / offscreen resolution).
+     *
+     * While recording the running segment is finalized first so nothing is lost; the pause path
+     * ends in [rebindForRotation] -> onReady -> resume(), the same rebuild a rotation uses. A
+     * rebuild that is already on its way builds with the current settings anyway.
+     */
+    private fun requestSessionRebind() {
+        if (!::cameraController.isInitialized || !cameraController.isBound) return
+        if (switchingCamera || rebindingForRotation) return
+        if (isRecording) {
+            rebindingForRotation = true
+            recordingController.pauseForRebind()
+            return
+        }
+        if (cameraReady && recordingController.isCaptureIdle) rebindForRotation()
+    }
 
     /**
      * Applies the rotation the phone is held in right now.
@@ -625,7 +651,7 @@ class RecordingService : Service(), LifecycleOwner {
         ).apply {
             listener = recordingListener
         }
-        cameraController = CameraController(this, this).apply {
+        cameraController = CameraController(this, this, settings).apply {
             onReady = { preview, capture ->
                 cameraReady = true
                 recordingController.attach(capture)

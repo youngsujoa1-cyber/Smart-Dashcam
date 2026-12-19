@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">Automático (conforme o dispositivo)</string>
     <string name="settings_orientation_landscape">Horizontal fixo (16:9)</string>
     <string name="settings_orientation_note">Horizontal fixo: sempre salvo em 16:9 horizontal, mesmo que a gravação comece na vertical.</string>
+    <string name="settings_quality_title">Qualidade de gravação</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) reduz o aquecimento e o armazenamento. O FHD padrão é o mais nítido para ler placas.</string>
     <string name="settings_storage_title">Limite de armazenamento (vídeos normais)</string>
     <string name="settings_storage_1gb">1 GB</string>
     <string name="settings_storage_2gb">2 GB</string>
     <string name="settings_storage_5gb">5 GB</string>
     <string name="settings_record_audio">Gravar também o som</string>
     <string name="settings_show_speed">Mostrar velocidade do GPS</string>
+    <string name="settings_keep_screen_on">Manter a tela ligada durante a gravação</string>
     <string name="settings_note">Vídeos bloqueados ficam fora da limpeza de armazenamento.\nAs configurações valem a partir do próximo segmento.\nA gravação continua ao sair do app ou apagar a tela.</string>
     <string name="settings_share_app">Compartilhar app</string>
     <string name="share_app_text">RoadEyeCam — app de dashcam para o seu carro\n%1$s</string>

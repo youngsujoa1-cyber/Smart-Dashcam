@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">อัตโนมัติ (ตามอุปกรณ์)</string>
     <string name="settings_orientation_landscape">แนวนอนคงที่ (16:9)</string>
     <string name="settings_orientation_note">แนวนอนคงที่: บันทึกเป็นแนวนอน 16:9 เสมอ แม้จะเริ่มอัดในแนวตั้ง</string>
+    <string name="settings_quality_title">คุณภาพการบันทึก</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) ช่วยลดความร้อนและการใช้พื้นที่เก็บข้อมูล FHD ค่าเริ่มต้นให้ภาพคมชัดที่สุดสำหรับอ่านป้ายทะเบียน</string>
     <string name="settings_storage_title">ขีดจำกัดพื้นที่ (วิดีโอทั่วไป)</string>
     <string name="settings_storage_1gb">1GB</string>
     <string name="settings_storage_2gb">2GB</string>
     <string name="settings_storage_5gb">5GB</string>
     <string name="settings_record_audio">บันทึกเสียงด้วย</string>
     <string name="settings_show_speed">แสดงความเร็ว GPS</string>
+    <string name="settings_keep_screen_on">เปิดหน้าจอค้างไว้ขณะบันทึก</string>
     <string name="settings_note">วิดีโอที่ล็อกจะไม่ถูกลบเมื่อจัดการพื้นที่\nการตั้งค่ามีผลตั้งแต่ช่วงถัดไป\nการอัดวิดีโอจะดำเนินต่อเมื่อออกจากแอปหรือปิดหน้าจอ</string>
     <string name="settings_share_app">แชร์แอป</string>
     <string name="share_app_text">RoadEyeCam — แอปกล้องหน้ารถสำหรับรถของคุณ\n%1$s</string>

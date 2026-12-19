@@ -44,7 +44,8 @@ class SpeedTracker(
 
     /**
      * Starts GPS speed updates. Requests are kept light for battery: at most about one update
-     * every 1.5 seconds and only after moving 5 m (the readout is an integer km/h in the HUD).
+     * every 3 seconds and only after moving 5 m (the readout is an integer km/h in the HUD).
+     * The slower interval also leaves the GPS to the navigation app that is usually in front.
      */
     fun start() {
         if (started) return
@@ -83,8 +84,11 @@ class SpeedTracker(
     companion object {
         private const val TAG = "SpeedTracker"
 
-        /** Minimum time between GPS updates — the HUD shows whole km/h, so 1 Hz was wasteful. */
-        private const val UPDATE_INTERVAL_MS = 1_500L
+        /**
+         * Minimum time between GPS updates — the HUD shows whole km/h, so 1.5 s was wasteful
+         * and pulled on the GPS next to the navigation / call apps at the same time.
+         */
+        private const val UPDATE_INTERVAL_MS = 3_000L
 
         /** Minimum movement before a new update: standing still costs no GPS wakeups. */
         private const val UPDATE_MIN_DISTANCE_M = 5f

@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">ऑटो (डिवाइस के अनुसार)</string>
     <string name="settings_orientation_landscape">लैंडस्केप स्थिर (16:9)</string>
     <string name="settings_orientation_note">लैंडस्केप स्थिर: रिकॉर्डिंग खड़े होकर शुरू होने पर भी हमेशा 16:9 लैंडस्केप में सहेजा जाता है।</string>
+    <string name="settings_quality_title">रिकॉर्डिंग गुणवत्ता</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) गर्मी और स्टोरेज की खपत कम करता है। डिफ़ॉल्ट FHD नंबर प्लेट पढ़ने के लिए सबसे साफ़ है।</string>
     <string name="settings_storage_title">स्टोरेज सीमा (सामान्य वीडियो)</string>
     <string name="settings_storage_1gb">1 GB</string>
     <string name="settings_storage_2gb">2 GB</string>
     <string name="settings_storage_5gb">5 GB</string>
     <string name="settings_record_audio">आवाज़ भी रिकॉर्ड करें</string>
     <string name="settings_show_speed">GPS गति दिखाएं</string>
+    <string name="settings_keep_screen_on">रिकॉर्डिंग के दौरान स्क्रीन चालू रखें</string>
     <string name="settings_note">लॉक किए गए वीडियो स्टोरेज सफाई से बाहर रहते हैं।\nसेटिंग्स अगले खंड से लागू होती हैं।\nऐप छोड़ने या स्क्रीन बंद होने पर भी रिकॉर्डिंग जारी रहती है।</string>
     <string name="settings_share_app">ऐप शेयर करें</string>
     <string name="share_app_text">RoadEyeCam — आपकी कार के लिए डैशकैम ऐप\n%1$s</string>

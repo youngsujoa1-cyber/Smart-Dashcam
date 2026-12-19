@@ -6,11 +6,14 @@ import android.media.ImageReader
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.util.Size
 import android.view.Surface
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceRequest
 import androidx.camera.core.UseCaseGroup
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.FallbackStrategy
 import androidx.camera.video.Quality
@@ -19,6 +22,7 @@ import androidx.camera.video.Recorder
 import androidx.camera.video.VideoCapture
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import com.topster.roadeyecam.settings.AppSettings
 import java.util.concurrent.Executor
 
 /**
@@ -41,6 +45,12 @@ import java.util.concurrent.Executor
  * offscreen [SurfaceTexture] instead of clearing the provider, and swaps the UI surface
  * back as its consumer when the screen returns.
  *
+ * While no screen is attached the preview stream is also capped to a tiny resolution
+ * ([BACKGROUND_PREVIEW_RESOLUTION]): the frames only go to [DummyPreviewSurface] and are
+ * thrown away, so a full-resolution preview stream would burn ISP time and memory bandwidth
+ * for nothing during long background drives. The preview is rebuilt at the screen's
+ * resolution when the screen comes back (see [setPreviewSurfaceProvider]).
+ *
  * The video use case is bound inside a [UseCaseGroup] together with a
  * [TimestampWatermarkEffect], so the date and time are burned into the saved footage. The
  * effect only targets `VIDEO_CAPTURE`: the preview stream stays untouched. If a device
@@ -48,7 +58,8 @@ import java.util.concurrent.Executor
  */
 class CameraController(
     private val context: Context,
-    private val lifecycleOwner: LifecycleOwner
+    private val lifecycleOwner: LifecycleOwner,
+    private val settings: AppSettings
 ) {
 
     var onReady: ((preview: Preview, capture: VideoCapture<Recorder>) -> Unit)? = null
@@ -73,6 +84,9 @@ class CameraController(
 
     /** True while [dummyProvider] is the surface the bound [Preview] delivers to. */
     private var dummyAttachedToPreview = false
+
+    /** True while the bound [Preview] was built for background use (low resolution stream). */
+    private var previewLowResolution = false
     private var dummyReleaseRunnable: Runnable? = null
     private var targetRotation: Int = Surface.ROTATION_0
     private var started = false
@@ -114,22 +128,35 @@ class CameraController(
      * the preview stream running so the camera session (and its video track) does not stall.
      * Only the preview stream of the running session is affected; an active recording
      * continues untouched.
+     *
+     * @return true when the stream resolution has to change (screen <-> offscreen): the current
+     * preview still gets the new consumer surface right away so the screen shows something, but
+     * the session has to be rebuilt ([rebind]) for the preview to be bound with the matching
+     * resolution selector. The caller owns that rebuild, because while recording the running
+     * segment has to be finalized first.
      */
-    fun setPreviewSurfaceProvider(provider: Preview.SurfaceProvider?) {
+    fun setPreviewSurfaceProvider(provider: Preview.SurfaceProvider?): Boolean {
         uiSurfaceProvider = provider
-        if (provider == null) {
+        val current = preview
+        if (current == null) {
+            // Not bound yet: the first bind builds the preview for whatever is attached now.
+            return false
+        }
+        val wantsBackground = provider == null
+        if (wantsBackground) {
             cancelDummyRelease()
             val fallback = obtainDummyProvider()
-            runCatching { preview?.surfaceProvider = fallback }
+            runCatching { current.surfaceProvider = fallback }
                 .onFailure { Log.w(TAG, "Could not attach the offscreen preview surface", it) }
-            dummyAttachedToPreview = preview != null
+            dummyAttachedToPreview = true
         } else {
-            runCatching { preview?.surfaceProvider = provider }
+            runCatching { current.surfaceProvider = provider }
                 .onFailure { Log.w(TAG, "Could not update the preview surface provider", it) }
             dummyAttachedToPreview = false
             // Let the session consume the new surface first, then free the offscreen one.
             scheduleDummyRelease()
         }
+        return CaptureRules.previewModeChanged(previewLowResolution, wantsBackground)
     }
 
     /** Returns true when the other lens exists and can be bound. */
@@ -198,6 +225,7 @@ class CameraController(
         videoCapture = null
         boundRotation = -1
         dummyAttachedToPreview = false
+        previewLowResolution = false
         timestampEffect?.close()
         timestampEffect = null
     }
@@ -218,17 +246,23 @@ class CameraController(
             return
         }
 
-        val previewUseCase = Preview.Builder()
+        val backgroundPreview = uiSurfaceProvider == null
+        val previewBuilder = Preview.Builder()
             .setTargetRotation(targetRotation)
-            .build()
+        if (backgroundPreview) {
+            // Screen detached: every preview frame is dropped by the offscreen consumer, so the
+            // stream is capped to a tiny resolution instead of a full-resolution one.
+            previewBuilder.setResolutionSelector(BACKGROUND_PREVIEW_RESOLUTION)
+        }
+        val previewUseCase = previewBuilder.build()
         // Never leave Preview without a consumer: the UI surface when a screen is attached,
         // the offscreen surface otherwise.
-        val dummy = uiSurfaceProvider == null
         previewUseCase.surfaceProvider = uiSurfaceProvider ?: obtainDummyProvider()
-        dummyAttachedToPreview = dummy
+        dummyAttachedToPreview = backgroundPreview
 
+        val quality = if (settings.videoQuality == AppSettings.QUALITY_HD) Quality.HD else Quality.FHD
         val qualitySelector = QualitySelector.from(
-            Quality.FHD,
+            quality,
             FallbackStrategy.higherQualityOrLowerThan(Quality.SD)
         )
         val recorder = Recorder.Builder()
@@ -247,6 +281,7 @@ class CameraController(
             preview = previewUseCase
             videoCapture = capture
             boundRotation = targetRotation
+            previewLowResolution = backgroundPreview
             onReady?.invoke(previewUseCase, capture)
             onLensChanged?.invoke(isFrontCamera)
         } catch (t: Throwable) {
@@ -254,6 +289,7 @@ class CameraController(
             preview = null
             videoCapture = null
             boundRotation = -1
+            previewLowResolution = false
             onError?.invoke("카메라 화면을 표시할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
         }
     }
@@ -414,5 +450,23 @@ class CameraController(
 
         /** A couple of spare buffers so a busy main thread never starves the camera queue. */
         private const val MAX_IMAGES = 3
+
+        /**
+         * Preview stream size while the screen is detached: 640x480 or the closest smaller
+         * preview size the device offers. The frames are dropped by [DummyPreviewSurface], so
+         * this keeps the camera ISP and memory bandwidth low on long background drives without
+         * unbinding the preview (which stalls the recording on Samsung / Camera2 HAL).
+         */
+        private const val BACKGROUND_PREVIEW_WIDTH = 640
+        private const val BACKGROUND_PREVIEW_HEIGHT = 480
+
+        private val BACKGROUND_PREVIEW_RESOLUTION: ResolutionSelector = ResolutionSelector.Builder()
+            .setResolutionStrategy(
+                ResolutionStrategy(
+                    Size(BACKGROUND_PREVIEW_WIDTH, BACKGROUND_PREVIEW_HEIGHT),
+                    ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER
+                )
+            )
+            .build()
     }
 }

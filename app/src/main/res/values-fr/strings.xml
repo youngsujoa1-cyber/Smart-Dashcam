@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">Auto (selon l\'appareil)</string>
     <string name="settings_orientation_landscape">Paysage fixe (16:9)</string>
     <string name="settings_orientation_note">Paysage fixe : toujours enregistré en 16:9 paysage, même si l\'enregistrement démarre en portrait.</string>
+    <string name="settings_quality_title">Qualité d’enregistrement</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) réduit la chaleur et le stockage. La qualité FHD par défaut est la plus nette pour lire les plaques d’immatriculation.</string>
     <string name="settings_storage_title">Limite de stockage (vidéos normales)</string>
     <string name="settings_storage_1gb">1 Go</string>
     <string name="settings_storage_2gb">2 Go</string>
     <string name="settings_storage_5gb">5 Go</string>
     <string name="settings_record_audio">Enregistrer aussi le son</string>
     <string name="settings_show_speed">Afficher la vitesse GPS</string>
+    <string name="settings_keep_screen_on">Garder l’écran allumé pendant l’enregistrement</string>
     <string name="settings_note">Les vidéos verrouillées sont exclues du nettoyage de stockage.\nLes paramètres s\'appliquent dès le segment suivant.\nL\'enregistrement continue quand vous quittez l\'app ou éteignez l\'écran.</string>
     <string name="settings_share_app">Partager l\'application</string>
     <string name="share_app_text">RoadEyeCam — application dashcam pour votre voiture\n%1$s</string>

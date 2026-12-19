@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">Otomatis (sesuai perangkat)</string>
     <string name="settings_orientation_landscape">Lanskap tetap (16:9)</string>
     <string name="settings_orientation_note">Lanskap tetap: selalu disimpan dalam 16:9 lanskap, meskipun rekaman dimulai dalam posisi tegak.</string>
+    <string name="settings_quality_title">Kualitas rekaman</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">HD (720p) mengurangi panas dan ruang penyimpanan. FHD bawaan paling tajam untuk membaca pelat nomor.</string>
     <string name="settings_storage_title">Batas penyimpanan (video biasa)</string>
     <string name="settings_storage_1gb">1 GB</string>
     <string name="settings_storage_2gb">2 GB</string>
     <string name="settings_storage_5gb">5 GB</string>
     <string name="settings_record_audio">Rekam suara juga</string>
     <string name="settings_show_speed">Tampilkan kecepatan GPS</string>
+    <string name="settings_keep_screen_on">Biarkan layar tetap menyala saat merekam</string>
     <string name="settings_note">Video terkunci tidak ikut dihapus saat pembersihan penyimpanan.\nPengaturan berlaku mulai segmen berikutnya.\nRekaman tetap berjalan saat Anda keluar dari aplikasi atau mematikan layar.</string>
     <string name="settings_share_app">Bagikan aplikasi</string>
     <string name="share_app_text">RoadEyeCam — aplikasi dashcam untuk mobil Anda\n%1$s</string>

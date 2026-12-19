@@ -107,6 +107,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:text="@string/settings_quality_title" />
+
+        <RadioGroup
+            android:id="@+id/rgQuality"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbQualityFhd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_quality_fhd" />
+
+            <RadioButton
+                android:id="@+id/rbQualityHd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/settings_quality_hd" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/settings_quality_note"
+            android:textColor="@color/bb_text_dim"
+            android:textSize="11sp" />
+
+        <TextView
+            style="@style/TextAppearance.RoadEyeCam.HudLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="@string/settings_storage_title" />
 
         <RadioGroup
@@ -151,6 +187,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/settings_show_speed"
+            android:textColor="@color/bb_text" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swKeepScreenOn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/settings_keep_screen_on"
             android:textColor="@color/bb_text" />
 
         <TextView

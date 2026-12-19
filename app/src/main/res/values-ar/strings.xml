@@ -48,12 +48,17 @@
     <string name="settings_orientation_auto">تلقائي (حسب الجهاز)</string>
     <string name="settings_orientation_landscape">أفقي ثابت (16:9)</string>
     <string name="settings_orientation_note">أفقي ثابت: يُحفظ دائمًا بصيغة 16:9 أفقية حتى لو بدأ التسجيل بالوضع الرأسي.</string>
+    <string name="settings_quality_title">جودة التسجيل</string>
+    <string name="settings_quality_fhd">FHD (1080p)</string>
+    <string name="settings_quality_hd">HD (720p)</string>
+    <string name="settings_quality_note">تقلل جودة HD (720p) من الحرارة واستهلاك التخزين. جودة FHD الافتراضية هي الأوضح لقراءة لوحات السيارات.</string>
     <string name="settings_storage_title">حد التخزين (للمقاطع العادية)</string>
     <string name="settings_storage_1gb">1 جيجابايت</string>
     <string name="settings_storage_2gb">2 جيجابايت</string>
     <string name="settings_storage_5gb">5 جيجابايت</string>
     <string name="settings_record_audio">تسجيل الصوت أيضًا</string>
     <string name="settings_show_speed">إظهار سرعة GPS</string>
+    <string name="settings_keep_screen_on">إبقاء الشاشة قيد التشغيل أثناء التسجيل</string>
     <string name="settings_note">تُستثنى المقاطع المقفلة من تنظيف التخزين.\nتُطبَّق الإعدادات من المقطع التالي.\nيستمر التسجيل عند مغادرة التطبيق أو إطفاء الشاشة.</string>
     <string name="settings_share_app">مشاركة التطبيق</string>
     <string name="share_app_text">RoadEyeCam — تطبيق كاميرا السيارة (داش كام)\n%1$s</string>

@@ -2,14 +2,14 @@
 
 안드로이드 블랙박스(대시캠) 앱입니다. **Kotlin + CameraX + Material 3 + AdMob** 으로 만들었고,
 Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
-앱 이름은 **RoadEyeCam** 이고, 한국어 · English · 日本語 · 中文 · Español 5개 언어를 지원합니다.
+앱 이름은 **RoadEyeCam** 이고, 한국어 · English · 日本語 · 中文 · Español · Français · Deutsch · Italiano · Português · हिन्दी · العربية · ไทย · Tiếng Việt · Bahasa Indonesia 14개 언어를 지원합니다.
 
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 | RoadEyeCam (`com.topster.roadeyecam`) |
-| 버전 | 1.2.9 (versionCode 13) |
+| 버전 | 1.3.1 (versionCode 15) |
 | 플랫폼 | Android (Kotlin) |
-| minSdk / targetSdk / compileSdk | 26 / 35 / 35 |
+| minSdk / targetSdk / compileSdk | 26 / 36 / 36 |
 | AGP / Gradle / Kotlin | 8.7.3 / 8.9 / 2.0.21 |
 | CameraX | 1.4.1 (camera-core · camera2 · lifecycle · video · view) |
 | UI | AndroidX + Material 3 (`Theme.Material3.*`), ViewBinding |
@@ -178,6 +178,22 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 - **햅틱**: 녹화 시작/정지 버튼을 누를 때만 가벼운 햅틱(`performHapticFeedback`)이 울립니다.
   자동 구간 전환·재바인딩에는 진동이 없습니다.
 
+### 1.13 배터리·발열 최적화 + 충전 중 깜빡임 완화 (1.3.1)
+실제 사용 환경(내비·콜앱을 앞에 두고 **백그라운드 녹화 + 충전**을 몇 시간씩)을 기준으로 한 최적화입니다.
+- **백그라운드 프리뷰 저해상도**: 화면이 없을 때는 `Preview` 를 `ResolutionSelector`(640×480 이하,
+  `FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER`)로 다시 묶어, 버려지는 프리뷰 프레임을 풀해상도로
+  받지 않습니다. `Preview` 바인딩 자체는 유지하므로 삼성/Camera2 HAL 에서 녹화가 멈추지 않습니다.
+  화면이 돌아오면 같은 세션 재바인딩 경로(구간 마감 → `rebind()` → 재개)로 풀해상도 프리뷰로 되돌아갑니다.
+  판단 규칙은 `camera/CaptureRules.kt` 로 분리해 단위 테스트합니다.
+- **화질 선택 (FHD 기본 / HD 720p 절전)**: 설정에 `녹화 화질` 추가. 기본 FHD(번호판 판독),
+  발열이 심한 장시간·여름철·충전 중에는 HD(720p)를 고를 수 있습니다. 변경 시 세션을 재바인딩합니다.
+- **GPS 갱신 완화**: `SpeedTracker.UPDATE_INTERVAL_MS` 1.5초 → 3초 (내비·카카오T와 GPS를 동시에 당기는 부하 감소).
+- **녹화 중 `keepScreenOn` 기본 OFF**: 화면은 시스템 타임아웃대로 꺼지고 녹화는 계속됩니다.
+  설정의 `녹화 중 화면 켜짐 유지` 로 되돌릴 수 있습니다.
+- **상태바 뒤 검은 바(`statusBarCover`)**: 투명 상태바 뒤로 프리뷰가 지나가 충전 중 배터리 아이콘이
+  깜빡이던 현상을 막기 위해 상단 상태바 높이만큼 검은 View 를 고정합니다.
+- **HUD 갱신 1초**: 시계·타이머·속도 갱신을 0.5초 → 1초로 완화.
+
 ---
 
 ## 2. 빌드하고 실행하기
@@ -254,7 +270,7 @@ MobileAds.setRequestConfiguration(
    ```
    `*.jks` 는 `.gitignore` 로 커밋되지 않습니다. 분실하면 업데이트가 불가능합니다.
 2. **`app/build.gradle.kts` 의 release 서명 설정** (`TODO(PlayStore)` 부분) + `keystore.properties`(gitignore 대상)
-3. `versionCode` / `versionName` 증가 (현재 13 / 1.2.9)
+3. `versionCode` / `versionName` 증가 (현재 15 / 1.3.1)
 4. **AAB 빌드** → `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`
 5. **Play Console**
    - 앱 콘텐츠: 카메라·마이크·위치·알림 권한 사용 목적 설명
@@ -362,6 +378,8 @@ blackbox-app/
 | 저장 용량 한도 | 1 / 2 / 5 GB | 2GB |
 | 소리 함께 녹음 | on/off | on |
 | GPS 속도 표시 | on/off | on |
+| 녹화 화질 | FHD (1080p) / HD (720p) | FHD |
+| 녹화 중 화면 켜짐 유지 | on/off | off |
 
 녹화 관련 설정 변경은 **다음 녹화 구간부터** 적용됩니다(현재 구간은 이어서 저장). 언어 변경은 즉시 적용됩니다.
 
@@ -373,7 +391,9 @@ blackbox-app/
   찍습니다(1.2.7). 짧게 흔들었다 원래대로 돌리면 구간은 그대로 이어집니다. 재바인딩 순간에 짧은 공백(수백 ms)이 생깁니다.
   가로 고정 모드에서는 방향 때문에 끊지 않습니다.
 - **녹화 중 카메라 전환**: 현재 구간을 마감하고 새 구간으로 이어지므로, 전환 순간에 짧은 공백(수백 ms)이 생깁니다.
-- **배터리/발열**: 화면이 켜져 있으면 `keepScreenOn` 으로 화면을 유지하고, 녹화 중에는 `PARTIAL_WAKE_LOCK` 을 잡습니다. 장시간 주차 녹화에는 전원 연결을 권장합니다.
+- **배터리/발열**: 화면이 꺼져 있으면 백그라운드 프리뷰는 640×480 이하 저해상도로 돌고(1.3.1),
+  녹화 중에는 `PARTIAL_WAKE_LOCK` 만 잡습니다. 녹화 중 화면은 기본적으로 시스템 타임아웃대로 꺼지며
+  (설정 `녹화 중 화면 켜짐 유지` 로 고정 가능), GPS 속도 갱신은 3초 간격입니다. 장시간 주차 녹화에는 전원 연결을 권장합니다.
 - **안드로이드 14+ 백그라운드 시작 제한**: 서비스는 항상 앱이 화면에 있을 때 시작되며, 시스템이 강제로 종료하면 자동 재시작하지 않습니다(`START_NOT_STICKY`).
 - 서비스는 알림의 **중지** 로 즉시 끝낼 수 있습니다.
 
@@ -400,7 +420,7 @@ blackbox-app/
 | 앱 언어가 바뀌지 않음 | 설정 → 앱 언어에서 다시 선택(즉시 적용) |
 | 회전 후에도 계속 세로로 찍힘 | 1.2.9(versionCode 13)에서 구간 타이머가 회전 디바운스보다 먼저 와도 즉시 재바인딩하도록 수정 |
 | 저장 실패 후 영상이 사라짐 | 1.2.9 부터 게시 성공 시에만 임시 파일을 삭제하고 실패 시 앱 내부에 보존합니다 |
-| 배터리 소모가 큼 | 설정에서 `속도 표시` 를 끄면 GPS 추적이 멈춥니다. `가로 고정` 모드는 방향 센서를 켜 두지 않습니다 |
+| 배터리 소모가 큼 | 설정에서 `속도 표시` 를 끄면 GPS 추적이 멈춥니다. 발열이 심하면 `녹화 화질` 을 HD(720p)로 바꿔 보세요. `가로 고정` 모드는 방향 센서를 켜 두지 않습니다 |
 
 ---
 
