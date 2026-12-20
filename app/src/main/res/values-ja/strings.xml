@@ -99,4 +99,7 @@
 
     <string name="settings_share_app">アプリを共有</string>
     <string name="share_app_text">RoadEyeCam — 車載ドライブレコーダーアプリ\n%1$s</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">アップデートをダウンロードしました — 再起動すると反映されます。</string>
+    <string name="update_restart">再起動</string>
 </resources>

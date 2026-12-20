@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">Eliminare questo video?</string>
     <string name="dialog_delete_message">%1$s\nI video eliminati non possono essere recuperati.</string>
     <string name="toast_delete_done">Eliminato.</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Aggiornamento scaricato — riavvia per applicarlo.</string>
+    <string name="update_restart">Riavvia</string>
 </resources>

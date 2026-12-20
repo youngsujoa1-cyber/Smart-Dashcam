@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">यह वीडियो हटाएं?</string>
     <string name="dialog_delete_message">%1$s\nहटाए गए वीडियो वापस नहीं लाए जा सकते।</string>
     <string name="toast_delete_done">हटा दिया गया।</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">अपडेट डाउनलोड हो गया — लागू करने के लिए रीस्टार्ट करें।</string>
+    <string name="update_restart">रीस्टार्ट</string>
 </resources>

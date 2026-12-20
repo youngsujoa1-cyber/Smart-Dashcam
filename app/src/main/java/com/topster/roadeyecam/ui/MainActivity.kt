@@ -45,6 +45,7 @@ import com.topster.roadeyecam.review.InAppReview
 import com.topster.roadeyecam.review.ReviewPrompt
 import com.topster.roadeyecam.service.RecordingService
 import com.topster.roadeyecam.settings.AppSettings
+import com.topster.roadeyecam.update.InAppUpdate
 import com.topster.roadeyecam.util.AppLanguage
 import com.topster.roadeyecam.util.Formatters
 
@@ -95,6 +96,12 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
                 hasPermission(Manifest.permission.CAMERA)
             binding.permissionPanel.isVisible = !cameraGranted
             if (cameraGranted) connectToService()
+        }
+
+    /** v1.3.2 — 인앱 업데이트 창의 결과(유연한 업데이트) — 다 내려받으면 다시 시작을 권한다 */
+    private val updateLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+            runCatching { InAppUpdate.onFlowResult(this, result.resultCode) }
         }
 
     private val serviceConnection = object : ServiceConnection {
@@ -673,6 +680,12 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
     }
 
     // --------------------------------------------------------------- lifecycle
+
+    override fun onResume() {
+        super.onResume()
+        // v1.3.2 — 새 버전이 있으면 Play 인앱 업데이트 창을 조용히 띄운다 (첫 화면이 그려진 뒤로 미룬다)
+        window.decorView.post { runCatching { InAppUpdate.check(this, updateLauncher) } }
+    }
 
     override fun onStart() {
         super.onStart()

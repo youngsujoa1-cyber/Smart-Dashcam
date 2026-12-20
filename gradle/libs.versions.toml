@@ -11,6 +11,7 @@ activity = "1.9.3"
 camerax = "1.4.1"
 playServicesAds = "23.5.0"
 playReview = "2.0.2"
+playAppUpdate = "2.1.0"
 junit = "4.13.2"
 
 [libraries]
@@ -34,6 +35,9 @@ play-services-ads = { group = "com.google.android.gms", name = "play-services-ad
 
 # Google Play 인앱 리뷰
 play-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "playReview" }
+
+# Google Play 인앱 업데이트(새 버전 팝업 — 유연한 업데이트)
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 
 # CameraX exposes ListenableFuture in its public API (ProcessCameraProvider.getInstance)
 guava = { group = "com.google.guava", name = "guava", version = "33.3.1-android" }

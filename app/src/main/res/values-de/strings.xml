@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">Dieses Video löschen?</string>
     <string name="dialog_delete_message">%1$s\nGelöschte Videos können nicht wiederhergestellt werden.</string>
     <string name="toast_delete_done">Gelöscht.</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Update heruntergeladen — zum Anwenden neu starten.</string>
+    <string name="update_restart">Neu starten</string>
 </resources>

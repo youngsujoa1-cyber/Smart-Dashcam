@@ -101,4 +101,7 @@
 
     <string name="settings_share_app">앱 공유하기</string>
     <string name="share_app_text">RoadEyeCam — 차량용 블랙박스 앱\n%1$s</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">업데이트를 내려받았어요 — 다시 시작하면 적용돼요.</string>
+    <string name="update_restart">다시 시작</string>
 </resources>

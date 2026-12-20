@@ -99,4 +99,7 @@
 
     <string name="settings_share_app">Compartir app</string>
     <string name="share_app_text">RoadEyeCam — app de cámara para el coche (dashcam)\n%1$s</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Actualización descargada — reinicia para aplicarla.</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>

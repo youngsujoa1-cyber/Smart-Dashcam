@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">Xóa video này?</string>
     <string name="dialog_delete_message">%1$s\nVideo đã xóa không thể khôi phục.</string>
     <string name="toast_delete_done">Đã xóa.</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Đã tải bản cập nhật — khởi động lại để áp dụng.</string>
+    <string name="update_restart">Khởi động lại</string>
 </resources>

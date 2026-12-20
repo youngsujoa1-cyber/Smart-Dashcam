@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">Hapus video ini?</string>
     <string name="dialog_delete_message">%1$s\nVideo yang dihapus tidak dapat dipulihkan.</string>
     <string name="toast_delete_done">Dihapus.</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Pembaruan diunduh — mulai ulang untuk menerapkannya.</string>
+    <string name="update_restart">Mulai ulang</string>
 </resources>

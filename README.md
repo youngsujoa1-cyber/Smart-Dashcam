@@ -7,7 +7,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 | RoadEyeCam (`com.topster.roadeyecam`) |
-| 버전 | 1.3.1 (versionCode 15) |
+| 버전 | 1.3.2 (versionCode 16) |
 | 플랫폼 | Android (Kotlin) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 36 |
 | AGP / Gradle / Kotlin | 8.7.3 / 8.9 / 2.0.21 |
@@ -194,6 +194,14 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
   깜빡이던 현상을 막기 위해 상단 상태바 높이만큼 검은 View 를 고정합니다.
 - **HUD 갱신 1초**: 시계·타이머·속도 갱신을 0.5초 → 1초로 완화.
 
+### 1.14 구글 플레이 인앱 업데이트 (1.3.2)
+전 앱 공통 기준(2026-12-16)에 따라 인앱 업데이트 팝업을 넣었습니다.
+- `app-update-ktx 2.1.0` · **유연한(FLEXIBLE) 업데이트** — `MainActivity.onResume` 마다 첫 화면이 그려진 뒤 조용히 확인하고,
+  새 버전이 있으면 Play 업데이트 창을 띄웁니다. 주행·녹화를 계속하는 동안 내려받고, 다 받으면
+  화면 아래 스낵바 `다시 시작` 으로 새 버전을 적용합니다(`update/InAppUpdate.kt`).
+- 디버그 빌드·Robolectric·Play 로 설치하지 않은 기기에서는 아무것도 하지 않습니다 (실패해도 녹화는 그대로).
+- `update_ready` · `update_restart` 문구를 14개 언어에 추가, `UpdateFlowTest` 6개 추가.
+
 ---
 
 ## 2. 빌드하고 실행하기
@@ -270,7 +278,7 @@ MobileAds.setRequestConfiguration(
    ```
    `*.jks` 는 `.gitignore` 로 커밋되지 않습니다. 분실하면 업데이트가 불가능합니다.
 2. **`app/build.gradle.kts` 의 release 서명 설정** (`TODO(PlayStore)` 부분) + `keystore.properties`(gitignore 대상)
-3. `versionCode` / `versionName` 증가 (현재 15 / 1.3.1)
+3. `versionCode` / `versionName` 증가 (현재 16 / 1.3.2)
 4. **AAB 빌드** → `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`
 5. **Play Console**
    - 앱 콘텐츠: 카메라·마이크·위치·알림 권한 사용 목적 설명

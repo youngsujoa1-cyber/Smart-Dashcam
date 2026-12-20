@@ -24,8 +24,8 @@ android {
         applicationId = "com.topster.roadeyecam"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.3.1"
+        versionCode = 16
+        versionName = "1.3.2"
 
         // AdMob 앱 ID — 기본(debug)은 Google 공식 테스트 ID, release 는 buildTypes 에서 실제 ID 로 바꾼다.
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
@@ -126,6 +126,8 @@ dependencies {
     implementation(libs.play.services.ads)
     // 인앱 리뷰(별점 팝업)
     implementation(libs.play.review.ktx)
+    // 인앱 업데이트(유연한 — 새 버전 팝업)
+    implementation(libs.play.app.update.ktx)
 
     testImplementation(libs.junit)
 }

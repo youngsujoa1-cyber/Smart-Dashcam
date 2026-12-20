@@ -99,4 +99,7 @@
 
     <string name="settings_share_app">分享应用</string>
     <string name="share_app_text">RoadEyeCam — 车载行车记录仪应用\n%1$s</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">更新已下载 — 重启后生效。</string>
+    <string name="update_restart">重启</string>
 </resources>

@@ -85,4 +85,7 @@
     <string name="dialog_delete_title">Excluir este vídeo?</string>
     <string name="dialog_delete_message">%1$s\nVídeos excluídos não podem ser recuperados.</string>
     <string name="toast_delete_done">Excluído.</string>
+    <!-- 인앱 업데이트 (v1.3.2) -->
+    <string name="update_ready">Atualização baixada — reinicie para aplicá-la.</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>
