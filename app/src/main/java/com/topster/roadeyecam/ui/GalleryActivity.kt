@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.topster.roadeyecam.BlackboxApp
 import com.topster.roadeyecam.R
@@ -27,6 +28,9 @@ class GalleryActivity : AppCompatActivity() {
     private lateinit var clipStorage: ClipStorage
     private lateinit var adManager: AdManager
     private lateinit var adapter: ClipAdapter
+
+    /** This screen's bottom banner; paused off-screen and destroyed with the screen (v1.3.3). */
+    private var bannerAdView: AdView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,13 +53,25 @@ class GalleryActivity : AppCompatActivity() {
         (binding.recyclerClips.itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)
             ?.supportsChangeAnimations = false
 
-        adManager.createBanner(binding.adContainer)
+        bannerAdView = adManager.createBanner(binding.adContainer)
         adManager.preloadInterstitial()
     }
 
     override fun onResume() {
         super.onResume()
+        bannerAdView?.resume()
         loadClips()
+    }
+
+    override fun onPause() {
+        bannerAdView?.pause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        bannerAdView = null
+        super.onDestroy()
     }
 
     private fun loadClips() {
@@ -102,7 +118,7 @@ class GalleryActivity : AppCompatActivity() {
             videoView.start()
         }
         videoView.setOnErrorListener { _, what, _ ->
-            toast("재생할 수 없습니다 (code " + what + ")")
+            toast(getString(R.string.gallery_play_error, what))
             true
         }
         dialogBinding.btnClosePlayer.setOnClickListener { dialog.dismiss() }
@@ -115,9 +131,9 @@ class GalleryActivity : AppCompatActivity() {
         clipStorage.setLocked(clip, target) { success ->
             if (isFinishing || isDestroyed) return@setLocked
             when {
-                !success -> toast("잠금 상태를 바꾸지 못했습니다.")
-                target -> toast("잠금 처리했습니다. 용량 정리에서 제외됩니다.")
-                else -> toast("잠금을 해제했습니다.")
+                !success -> toast(getString(R.string.toast_lock_state_failed))
+                target -> toast(getString(R.string.toast_lock_done))
+                else -> toast(getString(R.string.toast_unlock_done))
             }
             loadClips()
         }
@@ -135,7 +151,11 @@ class GalleryActivity : AppCompatActivity() {
     private fun deleteClip(clip: Clip) {
         clipStorage.deleteClip(clip) { success ->
             if (isFinishing || isDestroyed) return@deleteClip
-            toast(if (success) getString(R.string.toast_delete_done) else "삭제하지 못했습니다.")
+            toast(
+                getString(
+                    if (success) R.string.toast_delete_done else R.string.toast_delete_failed
+                )
+            )
             loadClips()
         }
     }

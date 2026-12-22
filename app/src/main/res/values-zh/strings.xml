@@ -96,6 +96,11 @@
     <string name="dialog_delete_title">要删除这段录像吗？</string>
     <string name="dialog_delete_message">%1$s\n删除后无法恢复。</string>
     <string name="toast_delete_done">已删除。</string>
+    <string name="gallery_play_error">无法播放此视频（代码 %1$d）</string>
+    <string name="toast_lock_state_failed">无法更改锁定状态。</string>
+    <string name="toast_lock_done">已锁定。该视频不会被自动清理。</string>
+    <string name="toast_unlock_done">已解锁。</string>
+    <string name="toast_delete_failed">未能删除该视频。</string>
 
     <string name="settings_share_app">分享应用</string>
     <string name="share_app_text">RoadEyeCam — 车载行车记录仪应用\n%1$s</string>

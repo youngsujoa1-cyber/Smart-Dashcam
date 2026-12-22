@@ -96,6 +96,11 @@
     <string name="dialog_delete_title">この映像を削除しますか？</string>
     <string name="dialog_delete_message">%1$s\n削除した映像は元に戻せません。</string>
     <string name="toast_delete_done">削除しました。</string>
+    <string name="gallery_play_error">この動画を再生できません (コード %1$d)</string>
+    <string name="toast_lock_state_failed">ロック状態を変更できませんでした。</string>
+    <string name="toast_lock_done">ロックしました。容量整理の対象外になります。</string>
+    <string name="toast_unlock_done">ロックを解除しました。</string>
+    <string name="toast_delete_failed">削除できませんでした。</string>
 
     <string name="settings_share_app">アプリを共有</string>
     <string name="share_app_text">RoadEyeCam — 車載ドライブレコーダーアプリ\n%1$s</string>

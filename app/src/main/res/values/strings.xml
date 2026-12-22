@@ -98,6 +98,11 @@
     <string name="dialog_delete_title">영상을 삭제할까요?</string>
     <string name="dialog_delete_message">%1$s\n삭제한 영상은 복구할 수 없습니다.</string>
     <string name="toast_delete_done">삭제했습니다.</string>
+    <string name="gallery_play_error">재생할 수 없습니다 (코드 %1$d)</string>
+    <string name="toast_lock_state_failed">잠금 상태를 바꾸지 못했습니다.</string>
+    <string name="toast_lock_done">잠금 처리했습니다. 용량 정리에서 제외됩니다.</string>
+    <string name="toast_unlock_done">잠금을 해제했습니다.</string>
+    <string name="toast_delete_failed">삭제하지 못했습니다.</string>
 
     <string name="settings_share_app">앱 공유하기</string>
     <string name="share_app_text">RoadEyeCam — 차량용 블랙박스 앱\n%1$s</string>

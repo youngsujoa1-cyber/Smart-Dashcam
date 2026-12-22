@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">Hapus video ini?</string>
     <string name="dialog_delete_message">%1$s\nVideo yang dihapus tidak dapat dipulihkan.</string>
     <string name="toast_delete_done">Dihapus.</string>
+    <string name="gallery_play_error">Tidak dapat memutar video ini (kode %1$d)</string>
+    <string name="toast_lock_state_failed">Tidak dapat mengubah status kunci.</string>
+    <string name="toast_lock_done">Dikunci. Video ini dikecualikan dari pembersihan penyimpanan.</string>
+    <string name="toast_unlock_done">Kunci dibuka.</string>
+    <string name="toast_delete_failed">Tidak dapat menghapus video.</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Pembaruan diunduh — mulai ulang untuk menerapkannya.</string>
     <string name="update_restart">Mulai ulang</string>

@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">حذف هذا الفيديو؟</string>
     <string name="dialog_delete_message">%1$s\nلا يمكن استعادة المقاطع المحذوفة.</string>
     <string name="toast_delete_done">تم الحذف.</string>
+    <string name="gallery_play_error">تعذر تشغيل هذا الفيديو (الرمز %1$d)</string>
+    <string name="toast_lock_state_failed">تعذر تغيير حالة القفل.</string>
+    <string name="toast_lock_done">تم القفل. يُستثنى هذا الفيديو من تنظيف التخزين.</string>
+    <string name="toast_unlock_done">تم إلغاء القفل.</string>
+    <string name="toast_delete_failed">تعذر حذف الفيديو.</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">تم تنزيل التحديث — أعد التشغيل لتطبيقه.</string>
     <string name="update_restart">إعادة التشغيل</string>

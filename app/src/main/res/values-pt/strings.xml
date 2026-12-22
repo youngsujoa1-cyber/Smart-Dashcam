@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">Excluir este vídeo?</string>
     <string name="dialog_delete_message">%1$s\nVídeos excluídos não podem ser recuperados.</string>
     <string name="toast_delete_done">Excluído.</string>
+    <string name="gallery_play_error">Não é possível reproduzir este vídeo (código %1$d)</string>
+    <string name="toast_lock_state_failed">Não foi possível alterar o estado de bloqueio.</string>
+    <string name="toast_lock_done">Bloqueado. Este vídeo fica fora da limpeza de armazenamento.</string>
+    <string name="toast_unlock_done">Desbloqueado.</string>
+    <string name="toast_delete_failed">Não foi possível excluir o vídeo.</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Atualização baixada — reinicie para aplicá-la.</string>
     <string name="update_restart">Reiniciar</string>

@@ -96,6 +96,11 @@
     <string name="dialog_delete_title">¿Eliminar este vídeo?</string>
     <string name="dialog_delete_message">%1$s\nLos vídeos eliminados no se pueden recuperar.</string>
     <string name="toast_delete_done">Eliminado.</string>
+    <string name="gallery_play_error">No se puede reproducir este vídeo (código %1$d)</string>
+    <string name="toast_lock_state_failed">No se pudo cambiar el estado de bloqueo.</string>
+    <string name="toast_lock_done">Bloqueado. Este vídeo queda excluido de la limpieza de almacenamiento.</string>
+    <string name="toast_unlock_done">Desbloqueado.</string>
+    <string name="toast_delete_failed">No se pudo eliminar el vídeo.</string>
 
     <string name="settings_share_app">Compartir app</string>
     <string name="share_app_text">RoadEyeCam — app de cámara para el coche (dashcam)\n%1$s</string>

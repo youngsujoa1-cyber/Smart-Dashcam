@@ -683,8 +683,16 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
 
     override fun onResume() {
         super.onResume()
+        // v1.3.3 — 화면으로 돌아오면 배너 갱신을 다시 시작한다 (가로 녹화 중 숨긴 상태는 유지).
+        if (!bannerHidden) bannerAdView?.resume()
         // v1.3.2 — 새 버전이 있으면 Play 인앱 업데이트 창을 조용히 띄운다 (첫 화면이 그려진 뒤로 미룬다)
         window.decorView.post { runCatching { InAppUpdate.check(this, updateLauncher) } }
+    }
+
+    override fun onPause() {
+        // v1.3.3 — 앱이 화면에서 내려가는 동안(내비·다른 앱 전환) 배너가 계속 광고를 요청하지 않게 멈춘다.
+        bannerAdView?.pause()
+        super.onPause()
     }
 
     override fun onStart() {
@@ -712,6 +720,9 @@ class MainActivity : AppCompatActivity(), RecordingService.UiListener {
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
+        // v1.3.3 — AdView 는 화면이 사라질 때 destroy() 해야 내부 WebView/스레드가 남지 않는다.
+        bannerAdView?.destroy()
+        bannerAdView = null
         super.onDestroy()
     }
 

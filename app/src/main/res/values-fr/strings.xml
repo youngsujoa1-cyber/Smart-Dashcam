@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">Supprimer cette vidéo ?</string>
     <string name="dialog_delete_message">%1$s\nLes vidéos supprimées ne peuvent pas être récupérées.</string>
     <string name="toast_delete_done">Supprimé.</string>
+    <string name="gallery_play_error">Impossible de lire cette vidéo (code %1$d)</string>
+    <string name="toast_lock_state_failed">Impossible de modifier l\'état de verrouillage.</string>
+    <string name="toast_lock_done">Verrouillé. Cette vidéo est exclue du nettoyage du stockage.</string>
+    <string name="toast_unlock_done">Déverrouillé.</string>
+    <string name="toast_delete_failed">Impossible de supprimer la vidéo.</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Mise à jour téléchargée — redémarrez pour l\'appliquer.</string>
     <string name="update_restart">Redémarrer</string>

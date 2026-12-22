@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">ลบวิดีโอนี้ไหม</string>
     <string name="dialog_delete_message">%1$s\nวิดีโอที่ลบแล้วกู้คืนไม่ได้</string>
     <string name="toast_delete_done">ลบแล้ว</string>
+    <string name="gallery_play_error">ไม่สามารถเล่นวิดีโอนี้ได้ (รหัส %1$d)</string>
+    <string name="toast_lock_state_failed">เปลี่ยนสถานะการล็อกไม่สำเร็จ</string>
+    <string name="toast_lock_done">ล็อกแล้ว วิดีโอนี้จะไม่ถูกลบเมื่อพื้นที่เต็ม</string>
+    <string name="toast_unlock_done">ปลดล็อกแล้ว</string>
+    <string name="toast_delete_failed">ไม่สามารถลบวิดีโอได้</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">ดาวน์โหลดอัปเดตแล้ว — รีสตาร์ทเพื่อใช้งาน</string>
     <string name="update_restart">รีสตาร์ท</string>

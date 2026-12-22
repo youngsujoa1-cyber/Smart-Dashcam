@@ -7,7 +7,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 | RoadEyeCam (`com.topster.roadeyecam`) |
-| 버전 | 1.3.2 (versionCode 16) |
+| 버전 | 1.3.3 (versionCode 17) |
 | 플랫폼 | Android (Kotlin) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 36 |
 | AGP / Gradle / Kotlin | 8.7.3 / 8.9 / 2.0.21 |
@@ -202,6 +202,14 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 - 디버그 빌드·Robolectric·Play 로 설치하지 않은 기기에서는 아무것도 하지 않습니다 (실패해도 녹화는 그대로).
 - `update_ready` · `update_restart` 문구를 14개 언어에 추가, `UpdateFlowTest` 6개 추가.
 
+### 1.15 광고 수명주기 정리 + 갤러리 문구 14개국어 (1.3.3)
+- **AdMob 배너 수명주기**: `MainActivity`·`GalleryActivity` 가 화면을 떠나는 순간(`onPause`) 배너 갱신을 `pause()` 하고
+  돌아오면 `resume()` 합니다 — 내비·다른 앱을 앞에 두고 화면이 내려가 있는 동안 광고가 계속 요청·갱신되지 않아 배터리를 아낍니다.
+  화면이 완전히 파괴될 때(`onDestroy`) `destroy()` 로 AdView 내부 리소스를 해제합니다(가로 녹화 중 숨긴 배너는 계속 멈춘 상태 유지).
+- **갤러리 토스트 14개국어**: `GalleryActivity` 에 한국어로만 하드코딩돼 있던 5개 토스트(재생 오류 · 잠금 상태 변경 실패 ·
+  잠금 완료 · 잠금 해제 · 삭제 실패)를 문자열 리소스로 옮기고 14개 언어로 번역했습니다.
+- `LocalizationStringsTest` 추가 — 14개 언어 키 일치·서식 인자(`%1$d` 등) 일치를 단위 테스트로 고정합니다.
+
 ---
 
 ## 2. 빌드하고 실행하기
@@ -278,7 +286,7 @@ MobileAds.setRequestConfiguration(
    ```
    `*.jks` 는 `.gitignore` 로 커밋되지 않습니다. 분실하면 업데이트가 불가능합니다.
 2. **`app/build.gradle.kts` 의 release 서명 설정** (`TODO(PlayStore)` 부분) + `keystore.properties`(gitignore 대상)
-3. `versionCode` / `versionName` 증가 (현재 16 / 1.3.2)
+3. `versionCode` / `versionName` 증가 (현재 17 / 1.3.3)
 4. **AAB 빌드** → `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`
 5. **Play Console**
    - 앱 콘텐츠: 카메라·마이크·위치·알림 권한 사용 목적 설명

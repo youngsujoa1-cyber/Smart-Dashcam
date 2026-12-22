@@ -96,6 +96,11 @@
     <string name="dialog_delete_title">Delete this video?</string>
     <string name="dialog_delete_message">%1$s\nDeleted videos cannot be recovered.</string>
     <string name="toast_delete_done">Deleted.</string>
+    <string name="gallery_play_error">Cannot play this video (code %1$d)</string>
+    <string name="toast_lock_state_failed">Could not change the lock state.</string>
+    <string name="toast_lock_done">Locked. This video is excluded from storage cleanup.</string>
+    <string name="toast_unlock_done">Unlocked.</string>
+    <string name="toast_delete_failed">Could not delete the video.</string>
 
     <string name="settings_share_app">Share app</string>
     <string name="share_app_text">RoadEyeCam — dashcam app for your car\n%1$s</string>

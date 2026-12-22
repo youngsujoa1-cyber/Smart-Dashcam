@@ -85,6 +85,11 @@
     <string name="dialog_delete_title">Dieses Video löschen?</string>
     <string name="dialog_delete_message">%1$s\nGelöschte Videos können nicht wiederhergestellt werden.</string>
     <string name="toast_delete_done">Gelöscht.</string>
+    <string name="gallery_play_error">Dieses Video kann nicht abgespielt werden (Code %1$d)</string>
+    <string name="toast_lock_state_failed">Der Sperrstatus konnte nicht geändert werden.</string>
+    <string name="toast_lock_done">Gesperrt. Dieses Video wird von der Speicherbereinigung ausgenommen.</string>
+    <string name="toast_unlock_done">Entsperrt.</string>
+    <string name="toast_delete_failed">Das Video konnte nicht gelöscht werden.</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Update heruntergeladen — zum Anwenden neu starten.</string>
     <string name="update_restart">Neu starten</string>
