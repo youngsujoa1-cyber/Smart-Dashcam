@@ -101,6 +101,13 @@
     <string name="toast_lock_done">Locked. This video is excluded from storage cleanup.</string>
     <string name="toast_unlock_done">Unlocked.</string>
     <string name="toast_delete_failed">Could not delete the video.</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_foreground_start_failed">Could not start background recording: %1$s</string>
+    <string name="error_camera_not_ready">The camera is not ready yet.</string>
+    <string name="error_start_recording_failed">Could not start recording: %1$s</string>
+    <string name="error_save_failed_code">An error occurred while saving the recording. (code %1$d)</string>
+    <string name="error_camera_start_failed">Could not start the camera: %1$s</string>
+    <string name="error_preview_failed">Could not show the camera preview: %1$s</string>
 
     <string name="settings_share_app">Share app</string>
     <string name="share_app_text">RoadEyeCam — dashcam app for your car\n%1$s</string>

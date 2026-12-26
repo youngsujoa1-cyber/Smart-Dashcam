@@ -90,6 +90,13 @@
     <string name="toast_lock_done">تم القفل. يُستثنى هذا الفيديو من تنظيف التخزين.</string>
     <string name="toast_unlock_done">تم إلغاء القفل.</string>
     <string name="toast_delete_failed">تعذر حذف الفيديو.</string>
+    <string name="error_unknown">خطأ غير معروف</string>
+    <string name="error_foreground_start_failed">تعذّر بدء التسجيل في الخلفية: %1$s</string>
+    <string name="error_camera_not_ready">الكاميرا ليست جاهزة بعد.</string>
+    <string name="error_start_recording_failed">تعذّر بدء التسجيل: %1$s</string>
+    <string name="error_save_failed_code">حدث خطأ أثناء حفظ التسجيل. (الرمز %1$d)</string>
+    <string name="error_camera_start_failed">تعذّر تشغيل الكاميرا: %1$s</string>
+    <string name="error_preview_failed">تعذّر عرض معاينة الكاميرا: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">تم تنزيل التحديث — أعد التشغيل لتطبيقه.</string>
     <string name="update_restart">إعادة التشغيل</string>

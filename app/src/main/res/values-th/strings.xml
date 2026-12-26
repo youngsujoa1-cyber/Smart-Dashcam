@@ -90,6 +90,13 @@
     <string name="toast_lock_done">ล็อกแล้ว วิดีโอนี้จะไม่ถูกลบเมื่อพื้นที่เต็ม</string>
     <string name="toast_unlock_done">ปลดล็อกแล้ว</string>
     <string name="toast_delete_failed">ไม่สามารถลบวิดีโอได้</string>
+    <string name="error_unknown">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
+    <string name="error_foreground_start_failed">ไม่สามารถเริ่มการอัดวิดีโอเบื้องหลังได้: %1$s</string>
+    <string name="error_camera_not_ready">กล้องยังไม่พร้อม</string>
+    <string name="error_start_recording_failed">ไม่สามารถเริ่มอัดวิดีโอได้: %1$s</string>
+    <string name="error_save_failed_code">เกิดข้อผิดพลาดขณะบันทึกวิดีโอ (รหัส %1$d)</string>
+    <string name="error_camera_start_failed">ไม่สามารถเริ่มกล้องได้: %1$s</string>
+    <string name="error_preview_failed">ไม่สามารถแสดงภาพตัวอย่างจากกล้องได้: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">ดาวน์โหลดอัปเดตแล้ว — รีสตาร์ทเพื่อใช้งาน</string>
     <string name="update_restart">รีสตาร์ท</string>

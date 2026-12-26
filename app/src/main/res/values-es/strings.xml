@@ -101,6 +101,13 @@
     <string name="toast_lock_done">Bloqueado. Este vídeo queda excluido de la limpieza de almacenamiento.</string>
     <string name="toast_unlock_done">Desbloqueado.</string>
     <string name="toast_delete_failed">No se pudo eliminar el vídeo.</string>
+    <string name="error_unknown">Error desconocido</string>
+    <string name="error_foreground_start_failed">No se pudo iniciar la grabación en segundo plano: %1$s</string>
+    <string name="error_camera_not_ready">La cámara aún no está lista.</string>
+    <string name="error_start_recording_failed">No se pudo iniciar la grabación: %1$s</string>
+    <string name="error_save_failed_code">Se produjo un error al guardar la grabación. (código %1$d)</string>
+    <string name="error_camera_start_failed">No se pudo iniciar la cámara: %1$s</string>
+    <string name="error_preview_failed">No se pudo mostrar la vista previa de la cámara: %1$s</string>
 
     <string name="settings_share_app">Compartir app</string>
     <string name="share_app_text">RoadEyeCam — app de cámara para el coche (dashcam)\n%1$s</string>

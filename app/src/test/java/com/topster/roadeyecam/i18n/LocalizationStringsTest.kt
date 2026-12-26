@@ -100,4 +100,31 @@ class LocalizationStringsTest {
             }
         }
     }
+
+    @Test
+    fun errorMessageStringsExistInEveryLocale() {
+        // v1.3.4 — 서비스·카메라·녹화 오류 토스트를 14개 언어 리소스로 옮긴 키
+        val keys = listOf(
+            "error_unknown",
+            "error_foreground_start_failed",
+            "error_camera_not_ready",
+            "error_start_recording_failed",
+            "error_save_failed_code",
+            "error_camera_start_failed",
+            "error_preview_failed"
+        )
+        val base = stringsOf(File(resDir, "values"))
+        keys.forEach { key ->
+            assertTrue("기본 strings.xml 에 $key 없음", !base[key].isNullOrBlank())
+        }
+        localeDirs.forEach { dir ->
+            val translated = stringsOf(dir)
+            keys.forEach { key ->
+                assertTrue(
+                    "${dir.name}/strings.xml 에 $key 없음",
+                    !translated[key].isNullOrBlank()
+                )
+            }
+        }
+    }
 }

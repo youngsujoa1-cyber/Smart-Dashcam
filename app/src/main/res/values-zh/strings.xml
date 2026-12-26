@@ -101,6 +101,13 @@
     <string name="toast_lock_done">已锁定。该视频不会被自动清理。</string>
     <string name="toast_unlock_done">已解锁。</string>
     <string name="toast_delete_failed">未能删除该视频。</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="error_foreground_start_failed">无法启动后台录像：%1$s</string>
+    <string name="error_camera_not_ready">摄像头尚未就绪。</string>
+    <string name="error_start_recording_failed">无法开始录像：%1$s</string>
+    <string name="error_save_failed_code">保存录像时发生错误。（代码 %1$d）</string>
+    <string name="error_camera_start_failed">无法启动摄像头：%1$s</string>
+    <string name="error_preview_failed">无法显示摄像头画面：%1$s</string>
 
     <string name="settings_share_app">分享应用</string>
     <string name="share_app_text">RoadEyeCam — 车载行车记录仪应用\n%1$s</string>

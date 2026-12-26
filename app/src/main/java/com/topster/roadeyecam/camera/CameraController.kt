@@ -22,6 +22,7 @@ import androidx.camera.video.Recorder
 import androidx.camera.video.VideoCapture
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import com.topster.roadeyecam.R
 import com.topster.roadeyecam.settings.AppSettings
 import java.util.concurrent.Executor
 
@@ -115,7 +116,12 @@ class CameraController(
                 bindUseCases()
             } catch (t: Throwable) {
                 Log.e(TAG, "CameraX provider failed", t)
-                onError?.invoke("카메라를 시작할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
+                onError?.invoke(
+                    context.getString(
+                        R.string.error_camera_start_failed,
+                        t.message ?: context.getString(R.string.error_unknown)
+                    )
+                )
             }
         }, mainExecutor)
     }
@@ -238,7 +244,7 @@ class CameraController(
         val selector = selectorFor(isFrontCamera)
         if (!provider.hasCamera(selector)) {
             Log.w(TAG, "Requested lens not available")
-            onError?.invoke("사용 가능한 카메라를 찾을 수 없습니다.")
+            onError?.invoke(context.getString(R.string.toast_camera_unavailable))
             if (isFrontCamera) {
                 isFrontCamera = false
                 bindUseCases()
@@ -290,7 +296,12 @@ class CameraController(
             videoCapture = null
             boundRotation = -1
             previewLowResolution = false
-            onError?.invoke("카메라 화면을 표시할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
+            onError?.invoke(
+                context.getString(
+                    R.string.error_preview_failed,
+                    t.message ?: context.getString(R.string.error_unknown)
+                )
+            )
         }
     }
 

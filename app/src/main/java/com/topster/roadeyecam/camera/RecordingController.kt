@@ -120,7 +120,7 @@ class RecordingController(
         if (active) return
         val capture = videoCapture
         if (capture == null) {
-            listener?.onError("카메라가 아직 준비되지 않았습니다.")
+            listener?.onError(context.getString(R.string.error_camera_not_ready))
             return
         }
         active = true
@@ -279,7 +279,12 @@ class RecordingController(
             recording = null
             currentSegmentRotation = null
             mainHandler.removeCallbacks(rotateRunnable)
-            listener?.onError("녹화를 시작할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
+            listener?.onError(
+                context.getString(
+                    R.string.error_start_recording_failed,
+                    t.message ?: context.getString(R.string.error_unknown)
+                )
+            )
             // Release the UI/service from the recording state — nothing was started.
             listener?.onRecordingStopped()
             return
@@ -312,7 +317,7 @@ class RecordingController(
         if (event.hasError() && event.error != VideoRecordEvent.Finalize.ERROR_NONE) {
             Log.w(TAG, "Segment finalized with error code " + event.error)
             if (event.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
-                listener?.onError("녹화 저장 중 오류가 발생했습니다. (code " + event.error + ")")
+                listener?.onError(context.getString(R.string.error_save_failed_code, event.error))
                 errorReported = true
             }
         }

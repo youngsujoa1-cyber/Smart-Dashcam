@@ -90,6 +90,13 @@
     <string name="toast_lock_done">Verrouillé. Cette vidéo est exclue du nettoyage du stockage.</string>
     <string name="toast_unlock_done">Déverrouillé.</string>
     <string name="toast_delete_failed">Impossible de supprimer la vidéo.</string>
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="error_foreground_start_failed">Impossible de démarrer l\'enregistrement en arrière-plan : %1$s</string>
+    <string name="error_camera_not_ready">La caméra n\'est pas encore prête.</string>
+    <string name="error_start_recording_failed">Impossible de démarrer l\'enregistrement : %1$s</string>
+    <string name="error_save_failed_code">Une erreur s\'est produite pendant l\'enregistrement. (code %1$d)</string>
+    <string name="error_camera_start_failed">Impossible de démarrer la caméra : %1$s</string>
+    <string name="error_preview_failed">Impossible d\'afficher l\'aperçu de la caméra : %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Mise à jour téléchargée — redémarrez pour l\'appliquer.</string>
     <string name="update_restart">Redémarrer</string>

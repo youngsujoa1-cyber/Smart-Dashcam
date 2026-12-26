@@ -90,6 +90,13 @@
     <string name="toast_lock_done">लॉक कर दिया गया। यह वीडियो स्टोरेज सफ़ाई से बाहर रहेगा।</string>
     <string name="toast_unlock_done">अनलॉक कर दिया गया।</string>
     <string name="toast_delete_failed">वीडियो हटाया नहीं जा सका।</string>
+    <string name="error_unknown">अज्ञात त्रुटि</string>
+    <string name="error_foreground_start_failed">पृष्ठभूमि रिकॉर्डिंग शुरू नहीं हो सकी: %1$s</string>
+    <string name="error_camera_not_ready">कैमरा अभी तैयार नहीं है।</string>
+    <string name="error_start_recording_failed">रिकॉर्डिंग शुरू नहीं हो सकी: %1$s</string>
+    <string name="error_save_failed_code">रिकॉर्डिंग सहेजते समय त्रुटि हुई। (कोड %1$d)</string>
+    <string name="error_camera_start_failed">कैमरा शुरू नहीं हो सका: %1$s</string>
+    <string name="error_preview_failed">कैमरा पूर्वावलोकन दिखाया नहीं जा सका: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">अपडेट डाउनलोड हो गया — लागू करने के लिए रीस्टार्ट करें।</string>
     <string name="update_restart">रीस्टार्ट</string>

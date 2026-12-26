@@ -101,6 +101,13 @@
     <string name="toast_lock_done">ロックしました。容量整理の対象外になります。</string>
     <string name="toast_unlock_done">ロックを解除しました。</string>
     <string name="toast_delete_failed">削除できませんでした。</string>
+    <string name="error_unknown">不明なエラー</string>
+    <string name="error_foreground_start_failed">バックグラウンド録画を開始できません: %1$s</string>
+    <string name="error_camera_not_ready">カメラの準備がまだできていません。</string>
+    <string name="error_start_recording_failed">録画を開始できません: %1$s</string>
+    <string name="error_save_failed_code">録画の保存中にエラーが発生しました。(コード %1$d)</string>
+    <string name="error_camera_start_failed">カメラを起動できません: %1$s</string>
+    <string name="error_preview_failed">カメラのプレビューを表示できません: %1$s</string>
 
     <string name="settings_share_app">アプリを共有</string>
     <string name="share_app_text">RoadEyeCam — 車載ドライブレコーダーアプリ\n%1$s</string>

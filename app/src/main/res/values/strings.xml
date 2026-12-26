@@ -103,6 +103,14 @@
     <string name="toast_lock_done">잠금 처리했습니다. 용량 정리에서 제외됩니다.</string>
     <string name="toast_unlock_done">잠금을 해제했습니다.</string>
     <string name="toast_delete_failed">삭제하지 못했습니다.</string>
+    <!-- Error messages (v1.3.4) -->
+    <string name="error_unknown">알 수 없는 오류</string>
+    <string name="error_foreground_start_failed">백그라운드 녹화를 시작할 수 없습니다: %1$s</string>
+    <string name="error_camera_not_ready">카메라가 아직 준비되지 않았습니다.</string>
+    <string name="error_start_recording_failed">녹화를 시작할 수 없습니다: %1$s</string>
+    <string name="error_save_failed_code">녹화 저장 중 오류가 발생했습니다. (코드 %1$d)</string>
+    <string name="error_camera_start_failed">카메라를 시작할 수 없습니다: %1$s</string>
+    <string name="error_preview_failed">카메라 화면을 표시할 수 없습니다: %1$s</string>
 
     <string name="settings_share_app">앱 공유하기</string>
     <string name="share_app_text">RoadEyeCam — 차량용 블랙박스 앱\n%1$s</string>

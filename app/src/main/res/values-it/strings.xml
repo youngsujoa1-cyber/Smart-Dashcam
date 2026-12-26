@@ -90,6 +90,13 @@
     <string name="toast_lock_done">Bloccato. Questo video è escluso dalla pulizia dello spazio.</string>
     <string name="toast_unlock_done">Sbloccato.</string>
     <string name="toast_delete_failed">Impossibile eliminare il video.</string>
+    <string name="error_unknown">Errore sconosciuto</string>
+    <string name="error_foreground_start_failed">Impossibile avviare la registrazione in background: %1$s</string>
+    <string name="error_camera_not_ready">La fotocamera non è ancora pronta.</string>
+    <string name="error_start_recording_failed">Impossibile avviare la registrazione: %1$s</string>
+    <string name="error_save_failed_code">Si è verificato un errore durante il salvataggio della registrazione. (codice %1$d)</string>
+    <string name="error_camera_start_failed">Impossibile avviare la fotocamera: %1$s</string>
+    <string name="error_preview_failed">Impossibile mostrare l\'anteprima della fotocamera: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Aggiornamento scaricato — riavvia per applicarlo.</string>
     <string name="update_restart">Riavvia</string>

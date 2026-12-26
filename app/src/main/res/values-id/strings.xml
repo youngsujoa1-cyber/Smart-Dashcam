@@ -90,6 +90,13 @@
     <string name="toast_lock_done">Dikunci. Video ini dikecualikan dari pembersihan penyimpanan.</string>
     <string name="toast_unlock_done">Kunci dibuka.</string>
     <string name="toast_delete_failed">Tidak dapat menghapus video.</string>
+    <string name="error_unknown">Kesalahan tidak diketahui</string>
+    <string name="error_foreground_start_failed">Tidak dapat memulai perekaman latar belakang: %1$s</string>
+    <string name="error_camera_not_ready">Kamera belum siap.</string>
+    <string name="error_start_recording_failed">Tidak dapat memulai perekaman: %1$s</string>
+    <string name="error_save_failed_code">Terjadi kesalahan saat menyimpan rekaman. (kode %1$d)</string>
+    <string name="error_camera_start_failed">Tidak dapat memulai kamera: %1$s</string>
+    <string name="error_preview_failed">Tidak dapat menampilkan pratinjau kamera: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Pembaruan diunduh — mulai ulang untuk menerapkannya.</string>
     <string name="update_restart">Mulai ulang</string>

@@ -90,6 +90,13 @@
     <string name="toast_lock_done">Đã khóa. Video này được miễn trừ khỏi dọn dẹp dung lượng.</string>
     <string name="toast_unlock_done">Đã mở khóa.</string>
     <string name="toast_delete_failed">Không thể xóa video.</string>
+    <string name="error_unknown">Lỗi không xác định</string>
+    <string name="error_foreground_start_failed">Không thể bắt đầu ghi hình nền: %1$s</string>
+    <string name="error_camera_not_ready">Camera chưa sẵn sàng.</string>
+    <string name="error_start_recording_failed">Không thể bắt đầu ghi: %1$s</string>
+    <string name="error_save_failed_code">Đã xảy ra lỗi khi lưu bản ghi. (mã %1$d)</string>
+    <string name="error_camera_start_failed">Không thể khởi động camera: %1$s</string>
+    <string name="error_preview_failed">Không thể hiển thị xem trước camera: %1$s</string>
     <!-- 인앱 업데이트 (v1.3.2) -->
     <string name="update_ready">Đã tải bản cập nhật — khởi động lại để áp dụng.</string>
     <string name="update_restart">Khởi động lại</string>

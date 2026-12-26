@@ -847,7 +847,12 @@ class RecordingService : Service(), LifecycleOwner {
         } catch (t: Throwable) {
             // e.g. ForegroundServiceStartNotAllowedException / missing permission on API 34+
             android.util.Log.e(TAG, "startForeground failed", t)
-            uiListener?.onError("백그라운드 녹화를 시작할 수 없습니다: " + (t.message ?: "알 수 없는 오류"))
+            uiListener?.onError(
+                getString(
+                    R.string.error_foreground_start_failed,
+                    t.message ?: getString(R.string.error_unknown)
+                )
+            )
         }
     }
 

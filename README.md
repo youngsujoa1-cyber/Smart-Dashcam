@@ -7,7 +7,7 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
 | 항목 | 값 |
 | --- | --- |
 | 앱 이름 | RoadEyeCam (`com.topster.roadeyecam`) |
-| 버전 | 1.3.3 (versionCode 17) |
+| 버전 | 1.3.4 (versionCode 18) |
 | 플랫폼 | Android (Kotlin) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 36 |
 | AGP / Gradle / Kotlin | 8.7.3 / 8.9 / 2.0.21 |
@@ -210,6 +210,13 @@ Gradle Kotlin DSL 프로젝트로 바로 빌드할 수 있는 상태입니다.
   잠금 완료 · 잠금 해제 · 삭제 실패)를 문자열 리소스로 옮기고 14개 언어로 번역했습니다.
 - `LocalizationStringsTest` 추가 — 14개 언어 키 일치·서식 인자(`%1$d` 등) 일치를 단위 테스트로 고정합니다.
 
+### 1.16 녹화·카메라 오류 안내 14개국어 (1.3.4)
+- **오류 토스트 14개국어**: `RecordingService`·`RecordingController`·`CameraController` 에 한국어로만 하드코딩돼 있던
+  오류 안내 6종(백그라운드 녹화 시작 실패 · 카메라 미준비 · 녹화 시작 실패 · 저장 오류 코드 · 카메라 시작 실패 ·
+  카메라 화면 표시 실패)과 기본 문구 `알 수 없는 오류`를 문자열 리소스로 옮기고 14개 언어로 번역했습니다.
+  카메라를 찾지 못한 경우는 기존 `toast_camera_unavailable` 문구를 그대로 씁니다.
+- `LocalizationStringsTest` 에 `errorMessageStringsExistInEveryLocale` 추가 — 새 오류 문구 키가 14개 언어에 모두 있는지 검사합니다.
+
 ---
 
 ## 2. 빌드하고 실행하기
@@ -286,7 +293,7 @@ MobileAds.setRequestConfiguration(
    ```
    `*.jks` 는 `.gitignore` 로 커밋되지 않습니다. 분실하면 업데이트가 불가능합니다.
 2. **`app/build.gradle.kts` 의 release 서명 설정** (`TODO(PlayStore)` 부분) + `keystore.properties`(gitignore 대상)
-3. `versionCode` / `versionName` 증가 (현재 17 / 1.3.3)
+3. `versionCode` / `versionName` 증가 (현재 18 / 1.3.4)
 4. **AAB 빌드** → `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`
 5. **Play Console**
    - 앱 콘텐츠: 카메라·마이크·위치·알림 권한 사용 목적 설명
